@@ -1,0 +1,127 @@
+services:
+  nginx:
+    image: nginx:1.27-alpine
+    container_name: openfdb-nginx
+    restart: unless-stopped
+    ports:
+      - "${NGINX_PORT:-8080}:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d:ro
+    depends_on:
+      grafana:
+        condition: service_started
+
+  grafana:
+    image: grafana/grafana-oss:latest
+    container_name: openfdb-grafana
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_USER: ${GRAFANA_ADMIN_USER:-admin}
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-openfdb_admin}
+      GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SERVER_ROOT_URL: ${GRAFANA_ROOT_URL:-http://localhost:8080/}
+      POSTGRES_DB: ${POSTGRES_DB:-openfdb}
+      POSTGRES_USER: ${POSTGRES_USER:-openfdb}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-openfdb_dev_password}
+    volumes:
+      - openfdb_grafana_data:/var/lib/grafana
+      - ./grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      elasticsearch:
+        condition: service_healthy
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: openfdb-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-openfdb}
+      POSTGRES_USER: ${POSTGRES_USER:-openfdb}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-openfdb_dev_password}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - openfdb_postgres_data:/var/lib/postgresql/data
+      - ./db/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+
+  migrate:
+    image: postgres:16-alpine
+    container_name: openfdb-migrate
+    restart: "no"
+    environment:
+      PGHOST: postgres
+      PGDATABASE: ${POSTGRES_DB:-openfdb}
+      PGUSER: ${POSTGRES_USER:-openfdb}
+      PGPASSWORD: ${POSTGRES_PASSWORD:-openfdb_dev_password}
+    volumes:
+      - ./db/init:/migrations:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command:
+      - sh
+      - -lc
+      - |
+        for file in /migrations/*.sql; do
+          echo "Applying $$file"
+          psql -v ON_ERROR_STOP=1 -f "$$file"
+        done
+
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.4
+    container_name: openfdb-elasticsearch
+    restart: unless-stopped
+    environment:
+      discovery.type: single-node
+      xpack.security.enabled: "false"
+      ES_JAVA_OPTS: ${ELASTICSEARCH_JAVA_OPTS:--Xms512m -Xmx512m}
+    ports:
+      - "${ELASTICSEARCH_PORT:-9200}:9200"
+    volumes:
+      - openfdb_elasticsearch_data:/usr/share/elasticsearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9200/_cluster/health?wait_for_status=yellow&timeout=5s >/dev/null || exit 1"]
+      interval: 15s
+      timeout: 10s
+      retries: 20
+
+  downloader:
+    build:
+      context: ./services/downloader
+    container_name: openfdb-downloader
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-openfdb}:${POSTGRES_PASSWORD:-openfdb_dev_password}@postgres:5432/${POSTGRES_DB:-openfdb}
+      ELASTICSEARCH_URL: http://elasticsearch:9200
+      ELASTICSEARCH_INDEX: ${ELASTICSEARCH_INDEX:-openfdb-events}
+      NFLVERSE_REPO: ${NFLVERSE_REPO:-nflverse/nflverse-data}
+      NFLVERSE_DATASETS: ${NFLVERSE_DATASETS:-pbp,schedules,players,rosters}
+      NFLVERSE_SEASONS: ${NFLVERSE_SEASONS:-1999-2026}
+      GITHUB_TOKEN: ${GITHUB_TOKEN:-}
+      RSS_FEED_URLS: ${RSS_FEED_URLS:-}
+      DOWNLOADER_RUN_ON_START: ${DOWNLOADER_RUN_ON_START:-false}
+      DOWNLOADER_INTERVAL_HOURS: ${DOWNLOADER_INTERVAL_HOURS:-24}
+      DOWNLOADER_ENDPOINT_TIMEOUT_SECONDS: ${DOWNLOADER_ENDPOINT_TIMEOUT_SECONDS:-30}
+      DOWNLOADER_FORCE: ${DOWNLOADER_FORCE:-false}
+    volumes:
+      - openfdb_downloader_data:/data
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      elasticsearch:
+        condition: service_healthy
+    command: ["python", "-m", "openfdb_downloader", "scheduler"]
+
+volumes:
+  openfdb_downloader_data:
+  openfdb_elasticsearch_data:
+  openfdb_grafana_data:
+  openfdb_postgres_data:

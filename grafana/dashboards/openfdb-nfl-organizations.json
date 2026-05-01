@@ -1,0 +1,250 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "openfdb-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "left",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "links": [],
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "team_1"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "team_2"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "team_3"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "team_4"
+            },
+            "properties": [
+              {
+                "id": "custom.hidden",
+                "value": true
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Team 1"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Open team season overview",
+                    "url": "/d/openfdb-team-season-overview/openfdb-team-season-overview?var-season=${season}&var-team=${__data.fields.team_1}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Team 2"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Open team season overview",
+                    "url": "/d/openfdb-team-season-overview/openfdb-team-season-overview?var-season=${season}&var-team=${__data.fields.team_2}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Team 3"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Open team season overview",
+                    "url": "/d/openfdb-team-season-overview/openfdb-team-season-overview?var-season=${season}&var-team=${__data.fields.team_3}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "Team 4"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Open team season overview",
+                    "url": "/d/openfdb-team-season-overview/openfdb-team-season-overview?var-season=${season}&var-team=${__data.fields.team_4}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 18,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "cellHeight": "lg",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": false
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "openfdb-postgres"
+          },
+          "editorMode": "code",
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH cells AS (\n  SELECT grid_row, grid_col, team, team_name\n  FROM dashboard_nfl_organizations\n)\nSELECT\n  max(team_name) FILTER (WHERE grid_col = 1) AS \"Team 1\",\n  max(team_name) FILTER (WHERE grid_col = 2) AS \"Team 2\",\n  max(team_name) FILTER (WHERE grid_col = 3) AS \"Team 3\",\n  max(team_name) FILTER (WHERE grid_col = 4) AS \"Team 4\",\n  max(team) FILTER (WHERE grid_col = 1) AS team_1,\n  max(team) FILTER (WHERE grid_col = 2) AS team_2,\n  max(team) FILTER (WHERE grid_col = 3) AS team_3,\n  max(team) FILTER (WHERE grid_col = 4) AS team_4\nFROM cells\nGROUP BY grid_row\nORDER BY grid_row;",
+          "refId": "A"
+        }
+      ],
+      "title": "NFL Teams",
+      "type": "table"
+    }
+  ],
+  "refresh": "5m",
+  "schemaVersion": 39,
+  "tags": [
+    "openfdb",
+    "football",
+    "teams"
+  ],
+  "templating": {
+    "list": [
+      {
+        "current": {},
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "openfdb-postgres"
+        },
+        "definition": "SELECT season::text AS __text, season::text AS __value FROM dashboard_explorer_seasons ORDER BY season DESC;",
+        "hide": 0,
+        "includeAll": false,
+        "label": "Season",
+        "multi": false,
+        "name": "season",
+        "options": [],
+        "query": "SELECT season::text AS __text, season::text AS __value FROM dashboard_explorer_seasons ORDER BY season DESC;",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 2,
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-1y",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "OpenFDB NFL Organizations",
+  "uid": "openfdb-nfl-organizations",
+  "version": 1,
+  "weekStart": ""
+}

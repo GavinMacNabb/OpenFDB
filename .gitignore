@@ -1,0 +1,20 @@
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Local environment
+.env
+
+# Build, cache, and downloaded output
+.cache/
+data/
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
