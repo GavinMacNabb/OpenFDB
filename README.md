@@ -10,7 +10,7 @@ OpenFDB is a Docker-first football data workspace. The repository is intentional
 
 The nflverse package repository is `nflverse/nflverse`, but the automated CSV data releases are published from `nflverse/nflverse-data`. OpenFDB defaults to `nflverse/nflverse-data` so it can pull play-by-play, schedules, players, and rosters directly from GitHub releases.
 
-Current version: `0.1.4`
+Current version: `0.1.5`
 
 ## Requirements
 
@@ -53,6 +53,8 @@ Grafana is provisioned with:
 - `OpenFDB / OpenFDB Overview` dashboard
 - `OpenFDB / OpenFDB NFL Organizations` dashboard
 - `OpenFDB / OpenFDB Team Season Overview` dashboard
+
+The NFL dashboard season dropdowns prioritize 2025 as the default until 2026 Week 1 play-by-play rows are imported. Once those rows exist, 2026 moves to the top of the season selector automatically.
 
 ## Run The Downloader
 

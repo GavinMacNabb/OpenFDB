@@ -4,6 +4,14 @@ All notable changes to OpenFDB should be documented in this file.
 
 The project uses semantic versioning. Update this file in the same change as any code, schema, infrastructure, script, or documentation update.
 
+## [0.1.5] - 2026-05-02
+
+### Changed
+
+- Changed NFL dashboard season selectors to prioritize 2025 until 2026 Week 1 play-by-play rows are imported, then automatically prefer 2026.
+- Documented the temporary 2025 season default behavior.
+- Bumped the documented project version to `0.1.5`.
+
 ## [0.1.4] - 2026-05-01
 
 ### Added
