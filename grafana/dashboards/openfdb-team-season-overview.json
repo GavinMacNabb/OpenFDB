@@ -31,6 +31,18 @@
       "tooltip": "",
       "type": "link",
       "url": "/d/openfdb-nfl-organizations/openfdb-nfl-organizations"
+    },
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": false,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Player Broadcast Overview",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/openfdb-player-broadcast-overview/openfdb-player-broadcast-overview?var-season=${season}&var-team=${team}"
     }
   ],
   "panels": [
@@ -549,7 +561,26 @@
             ]
           }
         },
-        "overrides": []
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "player_name"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Open player broadcast overview",
+                    "url": "/d/openfdb-player-broadcast-overview/openfdb-player-broadcast-overview?var-season=${season}&var-team=${team}&var-player=${__data.fields.player_id}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
       },
       "gridPos": {
         "h": 10,

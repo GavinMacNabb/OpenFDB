@@ -4,6 +4,22 @@ All notable changes to OpenFDB should be documented in this file.
 
 The project uses semantic versioning. Update this file in the same change as any code, schema, infrastructure, script, or documentation update.
 
+## [0.1.6] - 2026-05-03
+
+### Added
+
+- Added player-season analyst views for QB, rushing, receiving, and production-ranked QB/RB/WR/TE leaderboards.
+- Added team media summary views for record context, offensive identity, EPA, scoring, turnovers, and pass/rush mix.
+- Added the `OpenFDB Player Broadcast Overview` dashboard for selected player summaries, season history, position leaders, team context, and team playmakers.
+- Added cross-dashboard links between NFL organizations, team season overview, player broadcast overview, roster rows, leaderboards, and playmaker tables.
+- Added partial play-by-play indexes for passer, rusher, and receiver player dashboard lookups.
+- Kept SQL migration re-runs idempotent when analyst player views depend on rebuilt explorer views.
+
+### Changed
+
+- Extended typed play-by-play analyst fields with player IDs, names, yardage, touchdowns, EPA/WPA, air yards, YAC, interceptions, and sacks.
+- Documented player broadcast dashboard support and bumped the documented project version to `0.1.6`.
+
 ## [0.1.5] - 2026-05-02
 
 ### Changed

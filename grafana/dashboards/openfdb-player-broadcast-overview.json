@@ -1,0 +1,1182 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": false,
+      "tags": [],
+      "targetBlank": false,
+      "title": "NFL Organizations",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/openfdb-nfl-organizations/openfdb-nfl-organizations?var-season=${season}"
+    },
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": false,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Team Season Overview",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/openfdb-team-season-overview/openfdb-team-season-overview?var-season=${season}&var-team=${team}"
+    }
+  ],
+  "panels": [
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "openfdb-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "links": [],
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "team"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Open team season overview",
+                    "url": "/d/openfdb-team-season-overview/openfdb-team-season-overview?var-season=${season}&var-team=${__data.fields.team}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 8,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "10.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "openfdb-postgres"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH selected AS (\n  SELECT *\n  FROM dashboard_analyst_player_season_stats\n  WHERE season = ${season:raw}\n    AND team = ${team:sqlstring}\n    AND player_id = ${player:sqlstring}\n    AND (${game_type:sqlstring} = 'All' OR game_type = ${game_type:sqlstring})\n)\nSELECT concat(max(player_name), ' / ', max(position), ' / ', max(team)) AS value\nFROM selected;",
+          "refId": "A"
+        }
+      ],
+      "title": "Selected Player",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "openfdb-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 8,
+        "y": 0
+      },
+      "id": 2,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "10.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "openfdb-postgres"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT concat(wins, '-', losses, CASE WHEN ties > 0 THEN concat('-', ties) ELSE '' END) AS value\nFROM dashboard_analyst_team_season_media_summary\nWHERE season = ${season:raw}\n  AND game_type = ${game_type:sqlstring}\n  AND team = ${team:sqlstring};",
+          "refId": "A"
+        }
+      ],
+      "title": "Team Record",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "openfdb-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          },
+          "unit": "none"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 12,
+        "y": 0
+      },
+      "id": 3,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "10.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "openfdb-postgres"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT total_epa AS value\nFROM dashboard_analyst_team_season_media_summary\nWHERE season = ${season:raw}\n  AND game_type = ${game_type:sqlstring}\n  AND team = ${team:sqlstring};",
+          "refId": "A"
+        }
+      ],
+      "title": "Team EPA",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "openfdb-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 16,
+        "y": 0
+      },
+      "id": 4,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "10.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "openfdb-postgres"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT touchdowns AS value\nFROM dashboard_analyst_team_season_media_summary\nWHERE season = ${season:raw}\n  AND game_type = ${game_type:sqlstring}\n  AND team = ${team:sqlstring};",
+          "refId": "A"
+        }
+      ],
+      "title": "Team TDs",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "openfdb-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 5,
+        "w": 4,
+        "x": 20,
+        "y": 0
+      },
+      "id": 5,
+      "options": {
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto",
+        "orientation": "auto",
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "textMode": "auto"
+      },
+      "pluginVersion": "10.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "openfdb-postgres"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT concat(pass_rate, '% / ', rush_rate, '%') AS value\nFROM dashboard_analyst_team_season_media_summary\nWHERE season = ${season:raw}\n  AND game_type = ${game_type:sqlstring}\n  AND team = ${team:sqlstring};",
+          "refId": "A"
+        }
+      ],
+      "title": "Pass / Rush",
+      "type": "stat"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "openfdb-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "team"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Open team season overview",
+                    "url": "/d/openfdb-team-season-overview/openfdb-team-season-overview?var-season=${__data.fields.season}&var-team=${__data.fields.team}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 0,
+        "y": 5
+      },
+      "id": 6,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "10.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "openfdb-postgres"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "WITH player_rows AS (\n  SELECT season, game_type, team, game_id, passer_player_name AS player_name, 'QB' AS role, pass_attempt, complete_pass, passing_yards, pass_touchdown, interception, sack, epa, 0::numeric AS rush_attempt, 0::numeric AS rushing_yards, 0::numeric AS rush_touchdown, 0::numeric AS reception, 0::numeric AS target, 0::numeric AS receiving_yards, 0::numeric AS receiving_touchdown\n  FROM dashboard_analyst_pbp_typed\n  WHERE passer_player_id = ${player:sqlstring}\n    AND (${game_type:sqlstring} = 'All' OR game_type = ${game_type:sqlstring})\n    AND (pass_attempt = 1 OR sack = 1)\n  UNION ALL\n  SELECT season, game_type, team, game_id, rusher_player_name, 'Rusher', 0::numeric, 0::numeric, 0::numeric, 0::numeric, 0::numeric, 0::numeric, epa, rush_attempt, rushing_yards, rush_touchdown, 0::numeric, 0::numeric, 0::numeric, 0::numeric\n  FROM dashboard_analyst_pbp_typed\n  WHERE rusher_player_id = ${player:sqlstring}\n    AND (${game_type:sqlstring} = 'All' OR game_type = ${game_type:sqlstring})\n    AND rush_attempt = 1\n  UNION ALL\n  SELECT season, game_type, team, game_id, receiver_player_name, 'Receiver', 0::numeric, 0::numeric, 0::numeric, 0::numeric, 0::numeric, 0::numeric, epa, 0::numeric, 0::numeric, 0::numeric, complete_pass, pass_attempt, receiving_yards, CASE WHEN touchdown_player_id = receiver_player_id THEN touchdown ELSE 0 END\n  FROM dashboard_analyst_pbp_typed\n  WHERE receiver_player_id = ${player:sqlstring}\n    AND (${game_type:sqlstring} = 'All' OR game_type = ${game_type:sqlstring})\n    AND pass_attempt = 1\n)\nSELECT\n  season,\n  game_type,\n  team,\n  max(player_name) AS player_name,\n  role,\n  count(DISTINCT game_id)::integer AS games,\n  sum(pass_attempt)::integer AS pass_attempts,\n  sum(complete_pass)::integer AS completions,\n  round(sum(complete_pass) * 100 / NULLIF(sum(pass_attempt), 0), 1) AS completion_rate,\n  sum(passing_yards)::integer AS passing_yards,\n  sum(pass_touchdown)::integer AS passing_touchdowns,\n  sum(interception)::integer AS interceptions,\n  sum(sack)::integer AS sacks,\n  sum(rush_attempt)::integer AS carries,\n  sum(rushing_yards)::integer AS rushing_yards,\n  sum(rush_touchdown)::integer AS rushing_touchdowns,\n  sum(reception)::integer AS receptions,\n  sum(target)::integer AS targets,\n  round(sum(reception) * 100 / NULLIF(sum(target), 0), 1) AS catch_rate,\n  sum(receiving_yards)::integer AS receiving_yards,\n  sum(receiving_touchdown)::integer AS receiving_touchdowns,\n  round(sum(epa), 2) AS total_epa\nFROM player_rows\nGROUP BY season, game_type, team, role\nORDER BY season DESC, team, role;",
+          "refId": "A"
+        }
+      ],
+      "title": "Player Season History",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "openfdb-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "player_name"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Open player broadcast overview",
+                    "url": "/d/openfdb-player-broadcast-overview/openfdb-player-broadcast-overview?var-season=${__data.fields.season}&var-game_type=${__data.fields.game_type}&var-team=${__data.fields.team}&var-player=${__data.fields.player_id}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "team"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Open team season overview",
+                    "url": "/d/openfdb-team-season-overview/openfdb-team-season-overview?var-season=${__data.fields.season}&var-team=${__data.fields.team}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 12,
+        "y": 5
+      },
+      "id": 7,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "10.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "openfdb-postgres"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT\n  season,\n  game_type,\n  rank,\n  player_name,\n  player_id,\n  team,\n  receptions,\n  targets,\n  receiving_yards,\n  receiving_touchdowns,\n  yards_per_target,\n  air_yards,\n  yards_after_catch,\n  total_epa,\n  epa_per_target\nFROM dashboard_analyst_position_season_leaders\nWHERE season = ${season:raw}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = 'WR'\nORDER BY rank\nLIMIT 10;",
+          "refId": "A"
+        }
+      ],
+      "title": "Best WR Seasons",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "openfdb-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "player_name"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Open player broadcast overview",
+                    "url": "/d/openfdb-player-broadcast-overview/openfdb-player-broadcast-overview?var-season=${__data.fields.season}&var-game_type=${__data.fields.game_type}&var-team=${__data.fields.team}&var-player=${__data.fields.player_id}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "team"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Open team season overview",
+                    "url": "/d/openfdb-team-season-overview/openfdb-team-season-overview?var-season=${__data.fields.season}&var-team=${__data.fields.team}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 0,
+        "y": 12
+      },
+      "id": 8,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "10.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "openfdb-postgres"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT\n  season,\n  game_type,\n  rank,\n  player_name,\n  player_id,\n  team,\n  carries,\n  rushing_yards,\n  rushing_touchdowns,\n  yards_per_carry,\n  explosive_runs,\n  total_epa,\n  epa_per_carry\nFROM dashboard_analyst_position_season_leaders\nWHERE season = ${season:raw}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = 'RB'\nORDER BY rank\nLIMIT 10;",
+          "refId": "A"
+        }
+      ],
+      "title": "Best RB Seasons",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "openfdb-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "player_name"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Open player broadcast overview",
+                    "url": "/d/openfdb-player-broadcast-overview/openfdb-player-broadcast-overview?var-season=${__data.fields.season}&var-game_type=${__data.fields.game_type}&var-team=${__data.fields.team}&var-player=${__data.fields.player_id}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "team"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Open team season overview",
+                    "url": "/d/openfdb-team-season-overview/openfdb-team-season-overview?var-season=${__data.fields.season}&var-team=${__data.fields.team}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 12,
+        "y": 12
+      },
+      "id": 9,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "10.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "openfdb-postgres"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT\n  season,\n  game_type,\n  rank,\n  player_name,\n  player_id,\n  team,\n  completions,\n  pass_attempts,\n  completion_rate,\n  passing_yards,\n  passing_touchdowns,\n  interceptions,\n  sacks,\n  total_epa,\n  epa_per_dropback\nFROM dashboard_analyst_position_season_leaders\nWHERE season = ${season:raw}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = 'QB'\nORDER BY rank\nLIMIT 10;",
+          "refId": "A"
+        }
+      ],
+      "title": "QB Leaders",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "openfdb-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "player_name"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Open player broadcast overview",
+                    "url": "/d/openfdb-player-broadcast-overview/openfdb-player-broadcast-overview?var-season=${__data.fields.season}&var-game_type=${__data.fields.game_type}&var-team=${__data.fields.team}&var-player=${__data.fields.player_id}"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "team"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Open team season overview",
+                    "url": "/d/openfdb-team-season-overview/openfdb-team-season-overview?var-season=${__data.fields.season}&var-team=${__data.fields.team}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 0,
+        "y": 19
+      },
+      "id": 10,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "10.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "openfdb-postgres"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT\n  season,\n  game_type,\n  rank,\n  player_name,\n  player_id,\n  team,\n  receptions,\n  targets,\n  receiving_yards,\n  receiving_touchdowns,\n  yards_per_target,\n  air_yards,\n  yards_after_catch,\n  total_epa,\n  epa_per_target\nFROM dashboard_analyst_position_season_leaders\nWHERE season = ${season:raw}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = 'TE'\nORDER BY rank\nLIMIT 10;",
+          "refId": "A"
+        }
+      ],
+      "title": "TE Receiving Leaders",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "openfdb-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "team"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Open team season overview",
+                    "url": "/d/openfdb-team-season-overview/openfdb-team-season-overview?var-season=${__data.fields.season}&var-team=${__data.fields.team}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 7,
+        "w": 12,
+        "x": 12,
+        "y": 19
+      },
+      "id": 11,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "10.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "openfdb-postgres"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT\n  season,\n  game_type,\n  team_name,\n  team,\n  conference,\n  division,\n  games,\n  wins,\n  losses,\n  ties,\n  points_for,\n  points_against,\n  point_diff,\n  plays,\n  yards,\n  yards_per_play,\n  total_epa,\n  success_rate,\n  pass_rate,\n  rush_rate,\n  touchdowns,\n  turnovers,\n  sacks\nFROM dashboard_analyst_team_season_media_summary\nWHERE season = ${season:raw}\n  AND game_type = ${game_type:sqlstring}\n  AND team = ${team:sqlstring};",
+          "refId": "A"
+        }
+      ],
+      "title": "Selected Team Season Summary",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "openfdb-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "player_name"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Open player broadcast overview",
+                    "url": "/d/openfdb-player-broadcast-overview/openfdb-player-broadcast-overview?var-season=${__data.fields.season}&var-game_type=${__data.fields.game_type}&var-team=${__data.fields.team}&var-player=${__data.fields.player_id}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 26
+      },
+      "id": 12,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "10.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "openfdb-postgres"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT\n  season,\n  game_type,\n  team,\n  player_name,\n  player_id,\n  position_group,\n  CASE\n    WHEN position_group = 'QB' THEN passing_yards\n    WHEN position_group = 'RB' THEN rushing_yards\n    ELSE receiving_yards\n  END AS yards,\n  CASE\n    WHEN position_group = 'QB' THEN passing_touchdowns\n    WHEN position_group = 'RB' THEN rushing_touchdowns\n    ELSE receiving_touchdowns\n  END AS touchdowns,\n  total_epa\nFROM dashboard_analyst_position_season_leaders\nWHERE season = ${season:raw}\n  AND game_type = ${game_type:sqlstring}\n  AND team = ${team:sqlstring}\n  AND position_group IN ('QB', 'RB', 'WR', 'TE')\nORDER BY yards DESC, touchdowns DESC\nLIMIT 12;",
+          "refId": "A"
+        }
+      ],
+      "title": "Selected Team Top Playmakers",
+      "type": "table"
+    }
+  ],
+  "refresh": "5m",
+  "schemaVersion": 39,
+  "tags": [
+    "openfdb",
+    "football",
+    "player",
+    "broadcast"
+  ],
+  "templating": {
+    "list": [
+      {
+        "current": {},
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "openfdb-postgres"
+        },
+        "definition": "WITH default_season AS (\n  SELECT CASE\n    WHEN EXISTS (\n      SELECT 1\n      FROM nflverse_records\n      WHERE dataset = 'pbp'\n        AND season = 2026\n        AND payload->>'week' = '1'\n    ) THEN 2026\n    ELSE 2025\n  END AS season\n)\nSELECT season::text AS __text, season::text AS __value\nFROM dashboard_explorer_seasons\nORDER BY CASE WHEN season = (SELECT season FROM default_season) THEN 0 ELSE 1 END, season DESC;",
+        "hide": 0,
+        "includeAll": false,
+        "label": "Season",
+        "multi": false,
+        "name": "season",
+        "options": [],
+        "query": "WITH default_season AS (\n  SELECT CASE\n    WHEN EXISTS (\n      SELECT 1\n      FROM nflverse_records\n      WHERE dataset = 'pbp'\n        AND season = 2026\n        AND payload->>'week' = '1'\n    ) THEN 2026\n    ELSE 2025\n  END AS season\n)\nSELECT season::text AS __text, season::text AS __value\nFROM dashboard_explorer_seasons\nORDER BY CASE WHEN season = (SELECT season FROM default_season) THEN 0 ELSE 1 END, season DESC;",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 2,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": true,
+          "text": "REG",
+          "value": "REG"
+        },
+        "hide": 0,
+        "includeAll": false,
+        "label": "Game Type",
+        "multi": false,
+        "name": "game_type",
+        "options": [
+          {
+            "selected": true,
+            "text": "REG",
+            "value": "REG"
+          },
+          {
+            "selected": false,
+            "text": "POST",
+            "value": "POST"
+          },
+          {
+            "selected": false,
+            "text": "All",
+            "value": "All"
+          }
+        ],
+        "query": "REG,POST,All",
+        "skipUrlSync": false,
+        "type": "custom"
+      },
+      {
+        "current": {},
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "openfdb-postgres"
+        },
+        "definition": "SELECT team_name AS __text, team AS __value FROM dashboard_nfl_organizations ORDER BY sort_order;",
+        "hide": 0,
+        "includeAll": false,
+        "label": "Team",
+        "multi": false,
+        "name": "team",
+        "options": [],
+        "query": "SELECT team_name AS __text, team AS __value FROM dashboard_nfl_organizations ORDER BY sort_order;",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      },
+      {
+        "current": {
+          "selected": true,
+          "text": "WR",
+          "value": "WR"
+        },
+        "hide": 0,
+        "includeAll": false,
+        "label": "Position",
+        "multi": false,
+        "name": "position_group",
+        "options": [
+          {
+            "selected": false,
+            "text": "QB",
+            "value": "QB"
+          },
+          {
+            "selected": false,
+            "text": "RB",
+            "value": "RB"
+          },
+          {
+            "selected": true,
+            "text": "WR",
+            "value": "WR"
+          },
+          {
+            "selected": false,
+            "text": "TE",
+            "value": "TE"
+          }
+        ],
+        "query": "QB,RB,WR,TE",
+        "skipUrlSync": false,
+        "type": "custom"
+      },
+      {
+        "current": {},
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "openfdb-postgres"
+        },
+        "definition": "SELECT concat(player_name, ' / ', position, ' / ', player_id) AS __text, player_id AS __value\nFROM dashboard_analyst_player_season_stats\nWHERE season = ${season:raw}\n  AND team = ${team:sqlstring}\n  AND (${game_type:sqlstring} = 'All' OR game_type = ${game_type:sqlstring})\n  AND (\n    (${position_group:sqlstring} = 'QB' AND role = 'QB')\n    OR (${position_group:sqlstring} = 'RB' AND role = 'Rusher' AND position IN ('RB', 'FB'))\n    OR (${position_group:sqlstring} = 'WR' AND role = 'Receiver' AND position = 'WR')\n    OR (${position_group:sqlstring} = 'TE' AND role = 'Receiver' AND position = 'TE')\n  )\nGROUP BY player_name, position, player_id\nORDER BY player_name;",
+        "hide": 0,
+        "includeAll": false,
+        "label": "Player",
+        "multi": false,
+        "name": "player",
+        "options": [],
+        "query": "SELECT concat(player_name, ' / ', position, ' / ', player_id) AS __text, player_id AS __value\nFROM dashboard_analyst_player_season_stats\nWHERE season = ${season:raw}\n  AND team = ${team:sqlstring}\n  AND (${game_type:sqlstring} = 'All' OR game_type = ${game_type:sqlstring})\n  AND (\n    (${position_group:sqlstring} = 'QB' AND role = 'QB')\n    OR (${position_group:sqlstring} = 'RB' AND role = 'Rusher' AND position IN ('RB', 'FB'))\n    OR (${position_group:sqlstring} = 'WR' AND role = 'Receiver' AND position = 'WR')\n    OR (${position_group:sqlstring} = 'TE' AND role = 'Receiver' AND position = 'TE')\n  )\nGROUP BY player_name, position, player_id\nORDER BY player_name;",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "OpenFDB Player Broadcast Overview",
+  "uid": "openfdb-player-broadcast-overview",
+  "version": 1,
+  "weekStart": ""
+}

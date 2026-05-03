@@ -10,7 +10,7 @@ OpenFDB is a Docker-first football data workspace. The repository is intentional
 
 The nflverse package repository is `nflverse/nflverse`, but the automated CSV data releases are published from `nflverse/nflverse-data`. OpenFDB defaults to `nflverse/nflverse-data` so it can pull play-by-play, schedules, players, and rosters directly from GitHub releases.
 
-Current version: `0.1.5`
+Current version: `0.1.6`
 
 ## Requirements
 
@@ -53,6 +53,7 @@ Grafana is provisioned with:
 - `OpenFDB / OpenFDB Overview` dashboard
 - `OpenFDB / OpenFDB NFL Organizations` dashboard
 - `OpenFDB / OpenFDB Team Season Overview` dashboard
+- `OpenFDB / OpenFDB Player Broadcast Overview` dashboard
 
 The NFL dashboard season dropdowns prioritize 2025 as the default until 2026 Week 1 play-by-play rows are imported. Once those rows exist, 2026 moves to the top of the season selector automatically.
 
@@ -136,7 +137,7 @@ Elasticsearch receives the same downloader events in the `openfdb-events` index 
 
 Explorer support views live in `db/init/004_explorer_views.sql`. They expose seasons, current NFL organizations, games, rosters, team summaries, and play-by-play season stats for Grafana.
 
-Analyst support views live in `db/init/005_analyst_views.sql`. They expose typed play-by-play rows, situational team splits, weekly trends, explosive plays, drive summaries, and broadcast-note candidates.
+Analyst support views live in `db/init/005_analyst_views.sql`. They expose typed play-by-play rows, situational team splits, weekly trends, explosive plays, drive summaries, broadcast-note candidates, player season summaries, position leaderboards, and team media summaries.
 
 ## Analyst Workflow
 
@@ -145,6 +146,7 @@ OpenFDB is starting to grow a broadcast/team analyst layer on top of the raw nfl
 - Team identity and weekly form.
 - Down, distance, field-zone, score-state, and clock-state tendencies.
 - Explosive play and drive-level drilldowns.
+- Player production leaders, selected-player season summaries, and team playmaker context.
 - Broadcast-ready note candidates that can become Grafana panels.
 
 ## Config
@@ -235,6 +237,7 @@ Every repository change should update `CHANGELOG.md` in the same change set. See
 |   |-- dashboards/openfdb-overview.json
 |   |-- dashboards/openfdb-nfl-organizations.json
 |   |-- dashboards/openfdb-team-season-overview.json
+|   |-- dashboards/openfdb-player-broadcast-overview.json
 |   `-- provisioning/
 |-- nginx/conf.d/openfdb.conf
 |-- scripts/

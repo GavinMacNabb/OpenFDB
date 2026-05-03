@@ -1,3 +1,6 @@
+DROP VIEW IF EXISTS dashboard_analyst_team_season_media_summary;
+DROP VIEW IF EXISTS dashboard_analyst_position_season_leaders;
+DROP VIEW IF EXISTS dashboard_analyst_player_season_stats;
 DROP VIEW IF EXISTS dashboard_explorer_games_named;
 DROP VIEW IF EXISTS dashboard_explorer_team_pbp_stats;
 DROP VIEW IF EXISTS dashboard_explorer_teams;

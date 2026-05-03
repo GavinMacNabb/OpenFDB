@@ -79,6 +79,9 @@ CREATE INDEX IF NOT EXISTS idx_nflverse_records_dataset_season ON nflverse_recor
 CREATE INDEX IF NOT EXISTS idx_nflverse_records_payload_gin ON nflverse_records USING gin(payload);
 CREATE INDEX IF NOT EXISTS idx_nflverse_records_pbp_season_team ON nflverse_records(season, (payload->>'posteam')) WHERE dataset = 'pbp';
 CREATE INDEX IF NOT EXISTS idx_nflverse_records_pbp_season_week_team ON nflverse_records(season, (payload->>'week'), (payload->>'posteam')) WHERE dataset = 'pbp';
+CREATE INDEX IF NOT EXISTS idx_nflverse_records_pbp_passer_player ON nflverse_records(season, (payload->>'passer_player_id')) WHERE dataset = 'pbp';
+CREATE INDEX IF NOT EXISTS idx_nflverse_records_pbp_rusher_player ON nflverse_records(season, (payload->>'rusher_player_id')) WHERE dataset = 'pbp';
+CREATE INDEX IF NOT EXISTS idx_nflverse_records_pbp_receiver_player ON nflverse_records(season, (payload->>'receiver_player_id')) WHERE dataset = 'pbp';
 CREATE INDEX IF NOT EXISTS idx_rss_feed_items_published ON rss_feed_items(published_at DESC);
 CREATE INDEX IF NOT EXISTS idx_event_logs_time ON event_logs(event_time DESC);
 CREATE INDEX IF NOT EXISTS idx_event_logs_metadata_gin ON event_logs USING gin(metadata);

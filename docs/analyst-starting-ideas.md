@@ -19,6 +19,7 @@ OpenFDB should help an analyst move from raw play-by-play rows to broadcast-read
 - Drive Analyzer: plays per drive, yards per drive, total EPA, three-and-outs, turnovers, sacks, and touchdowns.
 - Broadcast Notes: precomputed note candidates such as pass rate, explosive play volume, and late-game EPA.
 - Matchup Card: selected team versus opponent with offensive and defensive situational comparisons.
+- Player Broadcast Overview: QB/RB/WR/TE season leaders, selected player history, team context, and clickable paths back to team and organization dashboards.
 
 ## Starter Database Views
 
@@ -32,11 +33,14 @@ These views are intended for filtered dashboard queries, especially season/team 
 - `dashboard_analyst_explosive_plays` lists explosive rushes and passes for drilldowns.
 - `dashboard_analyst_drive_summaries` summarizes team drives with EPA, yards, turnovers, sacks, touchdowns, and three-and-outs.
 - `dashboard_analyst_broadcast_notes` provides first-pass note candidates for analyst panels.
+- `dashboard_analyst_player_season_stats` summarizes QB, rushing, and receiving production by player, season, team, and game type.
+- `dashboard_analyst_position_season_leaders` ranks QB/RB/WR/TE seasons by production while exposing efficiency context.
+- `dashboard_analyst_team_season_media_summary` combines record context with offensive identity, EPA, scoring, turnovers, and pass/rush mix.
 
 ## Next Build Steps
 
 - Add a Grafana `OpenFDB Team Analyst Overview` dashboard using the starter views.
 - Add defensive companion views by grouping on `defteam` so matchup cards can compare offense versus opponent defense.
-- Add player-level leaderboards for passers, rushers, receivers, tacklers, and turnover creators as fields are confirmed in imported payloads.
+- Expand player-level leaderboards beyond offensive production into tacklers, turnover creators, and special teams as fields are confirmed in imported payloads.
 - Add field-position and drive-result panels once drive-end fields are normalized.
 - Add curated note-ranking rules so the broadcast notes table surfaces unusual or high-signal trends first.

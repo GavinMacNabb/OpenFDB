@@ -19,7 +19,20 @@
   "fiscalYearStartMonth": 0,
   "graphTooltip": 0,
   "id": null,
-  "links": [],
+  "links": [
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": false,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Player Broadcast Overview",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/openfdb-player-broadcast-overview/openfdb-player-broadcast-overview?var-season=${season}"
+    }
+  ],
   "panels": [
     {
       "datasource": {
