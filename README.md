@@ -10,7 +10,7 @@ OpenFDB is a Docker-first football data workspace. The repository is intentional
 
 The nflverse package repository is `nflverse/nflverse`, but the automated CSV data releases are published from `nflverse/nflverse-data`. OpenFDB defaults to `nflverse/nflverse-data` so it can pull play-by-play, schedules, players, and rosters directly from GitHub releases.
 
-Current version: `0.1.6`
+Current version: `0.1.12`
 
 ## Requirements
 
@@ -51,11 +51,20 @@ Grafana is provisioned with:
 - `OpenFDB Postgres`
 - `OpenFDB Elasticsearch`
 - `OpenFDB / OpenFDB Overview` dashboard
+- `OpenFDB / OpenFDB Table Directory` dashboard
+- `OpenFDB / OpenFDB Table Search - Data Connections` dashboard
+- `OpenFDB / OpenFDB Table Search - Download Runs` dashboard
+- `OpenFDB / OpenFDB Table Search - nflverse Records` dashboard
+- `OpenFDB / OpenFDB Table Search - RSS Feed Items` dashboard
+- `OpenFDB / OpenFDB Table Search - Event Logs` dashboard
 - `OpenFDB / OpenFDB NFL Organizations` dashboard
+- `OpenFDB / OpenFDB NFL Team Overall Stats` dashboard
+- `OpenFDB / OpenFDB Organization History Overview` dashboard
 - `OpenFDB / OpenFDB Team Season Overview` dashboard
 - `OpenFDB / OpenFDB Player Broadcast Overview` dashboard
+- `OpenFDB Players / OpenFDB Player Career Overview` dashboard
 
-The NFL dashboard season dropdowns prioritize 2025 as the default until 2026 Week 1 play-by-play rows are imported. Once those rows exist, 2026 moves to the top of the season selector automatically.
+The NFL dashboard season dropdowns prioritize 2025 as the default season.
 
 ## Run The Downloader
 
@@ -137,7 +146,13 @@ Elasticsearch receives the same downloader events in the `openfdb-events` index 
 
 Explorer support views live in `db/init/004_explorer_views.sql`. They expose seasons, current NFL organizations, games, rosters, team summaries, and play-by-play season stats for Grafana.
 
-Analyst support views live in `db/init/005_analyst_views.sql`. They expose typed play-by-play rows, situational team splits, weekly trends, explosive plays, drive summaries, broadcast-note candidates, player season summaries, position leaderboards, and team media summaries.
+Analyst support views live in `db/init/005_analyst_views.sql`. They expose typed play-by-play rows, situational team splits, weekly trends, explosive plays, drive summaries, broadcast-note candidates, indexed player season summaries, indexed career summaries, position leaderboards, team media summaries, and all-seasons organization summaries.
+
+The raw table search dashboards provide one general-purpose Grafana page per primary Postgres table. Start with `OpenFDB Table Directory` for short table descriptions, row counts, storage details, and links into filtered search pages for connections, download runs, nflverse JSON rows, RSS items, and operational event logs.
+
+The NFL team overall stats dashboard summarizes selected-organization career totals alongside all-team organization tables, division totals, scoring leaders, and top single-season team results.
+
+Player-focused dashboards are provisioned into a separate `OpenFDB Players` Grafana folder. The player career overview stays focused on one selected player, with career stat blocks and a larger season-by-season grid for scanning every season in that player's career.
 
 ## Analyst Workflow
 
@@ -147,7 +162,10 @@ OpenFDB is starting to grow a broadcast/team analyst layer on top of the raw nfl
 - Down, distance, field-zone, score-state, and clock-state tendencies.
 - Explosive play and drive-level drilldowns.
 - Player production leaders, selected-player season summaries, and team playmaker context.
+- All-seasons organization and player career summaries.
 - Broadcast-ready note candidates that can become Grafana panels.
+
+The current player stat layer is derived from `pbp`, `players`, `rosters`, and `schedules` nflverse imports. Future player dashboard improvements should consider importing nflverse seasonal player stat datasets directly so season totals, advanced fantasy stats, participation, snap counts, injuries, depth charts, and player ID mappings do not have to be inferred only from play-by-play rows.
 
 ## Config
 
@@ -235,9 +253,18 @@ Every repository change should update `CHANGELOG.md` in the same change set. See
 |-- docker-compose.yml
 |-- grafana/
 |   |-- dashboards/openfdb-overview.json
+|   |-- dashboards/openfdb-table-directory.json
+|   |-- dashboards/openfdb-table-data-connections.json
+|   |-- dashboards/openfdb-table-download-runs.json
+|   |-- dashboards/openfdb-table-nflverse-records.json
+|   |-- dashboards/openfdb-table-rss-feed-items.json
+|   |-- dashboards/openfdb-table-event-logs.json
 |   |-- dashboards/openfdb-nfl-organizations.json
+|   |-- dashboards/openfdb-nfl-team-overall-stats.json
+|   |-- dashboards/openfdb-organization-history-overview.json
 |   |-- dashboards/openfdb-team-season-overview.json
 |   |-- dashboards/openfdb-player-broadcast-overview.json
+|   |-- player-dashboards/openfdb-player-career-overview.json
 |   `-- provisioning/
 |-- nginx/conf.d/openfdb.conf
 |-- scripts/

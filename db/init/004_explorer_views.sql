@@ -1,6 +1,34 @@
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_matviews WHERE schemaname = 'public' AND matviewname = 'dashboard_analyst_position_career_leaders') THEN
+    EXECUTE 'DROP MATERIALIZED VIEW dashboard_analyst_position_career_leaders';
+  ELSIF EXISTS (SELECT 1 FROM pg_views WHERE schemaname = 'public' AND viewname = 'dashboard_analyst_position_career_leaders') THEN
+    EXECUTE 'DROP VIEW dashboard_analyst_position_career_leaders';
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM pg_matviews WHERE schemaname = 'public' AND matviewname = 'dashboard_analyst_player_career_stats') THEN
+    EXECUTE 'DROP MATERIALIZED VIEW dashboard_analyst_player_career_stats';
+  ELSIF EXISTS (SELECT 1 FROM pg_views WHERE schemaname = 'public' AND viewname = 'dashboard_analyst_player_career_stats') THEN
+    EXECUTE 'DROP VIEW dashboard_analyst_player_career_stats';
+  END IF;
+
+  IF EXISTS (SELECT 1 FROM pg_matviews WHERE schemaname = 'public' AND matviewname = 'dashboard_analyst_team_all_seasons_summary') THEN
+    EXECUTE 'DROP MATERIALIZED VIEW dashboard_analyst_team_all_seasons_summary';
+  ELSIF EXISTS (SELECT 1 FROM pg_views WHERE schemaname = 'public' AND viewname = 'dashboard_analyst_team_all_seasons_summary') THEN
+    EXECUTE 'DROP VIEW dashboard_analyst_team_all_seasons_summary';
+  END IF;
+
+END $$;
 DROP VIEW IF EXISTS dashboard_analyst_team_season_media_summary;
 DROP VIEW IF EXISTS dashboard_analyst_position_season_leaders;
-DROP VIEW IF EXISTS dashboard_analyst_player_season_stats;
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_matviews WHERE schemaname = 'public' AND matviewname = 'dashboard_analyst_player_season_stats') THEN
+    EXECUTE 'DROP MATERIALIZED VIEW dashboard_analyst_player_season_stats';
+  ELSIF EXISTS (SELECT 1 FROM pg_views WHERE schemaname = 'public' AND viewname = 'dashboard_analyst_player_season_stats') THEN
+    EXECUTE 'DROP VIEW dashboard_analyst_player_season_stats';
+  END IF;
+END $$;
 DROP VIEW IF EXISTS dashboard_explorer_games_named;
 DROP VIEW IF EXISTS dashboard_explorer_team_pbp_stats;
 DROP VIEW IF EXISTS dashboard_explorer_teams;

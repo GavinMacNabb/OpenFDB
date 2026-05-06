@@ -31,6 +31,30 @@
       "tooltip": "",
       "type": "link",
       "url": "/d/openfdb-player-broadcast-overview/openfdb-player-broadcast-overview?var-season=${season}"
+    },
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": false,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Organization History",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/openfdb-organization-history-overview/openfdb-organization-history-overview"
+    },
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": false,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Team Overall Stats",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/openfdb-nfl-team-overall-stats/openfdb-nfl-team-overall-stats"
     }
   ],
   "panels": [
@@ -229,19 +253,23 @@
   "templating": {
     "list": [
       {
-        "current": {},
+        "current": {
+          "selected": true,
+          "text": "2025",
+          "value": "2025"
+        },
         "datasource": {
           "type": "grafana-postgresql-datasource",
           "uid": "openfdb-postgres"
         },
-        "definition": "WITH default_season AS (\n  SELECT CASE\n    WHEN EXISTS (\n      SELECT 1\n      FROM nflverse_records\n      WHERE dataset = 'pbp'\n        AND season = 2026\n        AND payload->>'week' = '1'\n    ) THEN 2026\n    ELSE 2025\n  END AS season\n)\nSELECT season::text AS __text, season::text AS __value\nFROM dashboard_explorer_seasons\nORDER BY CASE WHEN season = (SELECT season FROM default_season) THEN 0 ELSE 1 END, season DESC;",
+        "definition": "SELECT season::text AS __text, season::text AS __value\nFROM dashboard_explorer_seasons\nORDER BY CASE WHEN season = 2025 THEN 0 ELSE 1 END, season DESC;",
         "hide": 0,
         "includeAll": false,
         "label": "Season",
         "multi": false,
         "name": "season",
         "options": [],
-        "query": "WITH default_season AS (\n  SELECT CASE\n    WHEN EXISTS (\n      SELECT 1\n      FROM nflverse_records\n      WHERE dataset = 'pbp'\n        AND season = 2026\n        AND payload->>'week' = '1'\n    ) THEN 2026\n    ELSE 2025\n  END AS season\n)\nSELECT season::text AS __text, season::text AS __value\nFROM dashboard_explorer_seasons\nORDER BY CASE WHEN season = (SELECT season FROM default_season) THEN 0 ELSE 1 END, season DESC;",
+        "query": "SELECT season::text AS __text, season::text AS __value\nFROM dashboard_explorer_seasons\nORDER BY CASE WHEN season = 2025 THEN 0 ELSE 1 END, season DESC;",
         "refresh": 1,
         "regex": "",
         "skipUrlSync": false,

@@ -1,0 +1,508 @@
+{
+    "annotations":  {
+                        "list":  [
+                                     {
+                                         "builtIn":  1,
+                                         "datasource":  {
+                                                            "type":  "grafana",
+                                                            "uid":  "-- Grafana --"
+                                                        },
+                                         "enable":  true,
+                                         "hide":  true,
+                                         "iconColor":  "rgba(0, 211, 255, 1)",
+                                         "name":  "Annotations \u0026 Alerts",
+                                         "type":  "dashboard"
+                                     }
+                                 ]
+                    },
+    "editable":  true,
+    "fiscalYearStartMonth":  0,
+    "graphTooltip":  0,
+    "id":  null,
+    "links":  [
+                  {
+                      "asDropdown":  false,
+                      "icon":  "external link",
+                      "includeVars":  false,
+                      "keepTime":  false,
+                      "tags":  [
+
+                               ],
+                      "targetBlank":  false,
+                      "title":  "Ingestion Overview",
+                      "tooltip":  "",
+                      "type":  "link",
+                      "url":  "/d/openfdb-overview/openfdb-overview"
+                  },
+                  {
+                      "asDropdown":  false,
+                      "icon":  "external link",
+                      "includeVars":  false,
+                      "keepTime":  false,
+                      "tags":  [
+
+                               ],
+                      "targetBlank":  false,
+                      "title":  "NFL Organizations",
+                      "tooltip":  "",
+                      "type":  "link",
+                      "url":  "/d/openfdb-nfl-organizations/openfdb-nfl-organizations"
+                  }
+              ],
+    "panels":  [
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "fixed"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "blue",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  6,
+                                       "x":  0,
+                                       "y":  0
+                                   },
+                       "id":  1,
+                       "options":  {
+                                       "colorMode":  "background",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "center",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto",
+                                       "wideLayout":  true
+                                   },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "editorMode":  "code",
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT 5 AS value;",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Search Dashboards",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "fixed"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "blue",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  6,
+                                       "x":  6,
+                                       "y":  0
+                                   },
+                       "id":  2,
+                       "options":  {
+                                       "colorMode":  "background",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "center",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto",
+                                       "wideLayout":  true
+                                   },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "editorMode":  "code",
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT count(*) AS value\nFROM dashboard_table_breakdown\nWHERE table_name IN (\u0027data_connections\u0027, \u0027download_runs\u0027, \u0027nflverse_records\u0027, \u0027rss_feed_items\u0027, \u0027event_logs\u0027);",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Tracked Tables",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "fixed"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "blue",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  6,
+                                       "x":  12,
+                                       "y":  0
+                                   },
+                       "id":  3,
+                       "options":  {
+                                       "colorMode":  "background",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "center",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto",
+                                       "wideLayout":  true
+                                   },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "editorMode":  "code",
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT COALESCE(sum(row_count), 0) AS value\nFROM dashboard_table_breakdown\nWHERE table_name IN (\u0027nflverse_records\u0027, \u0027rss_feed_items\u0027);",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Stored Raw Rows",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "fixed"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "blue",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  6,
+                                       "x":  18,
+                                       "y":  0
+                                   },
+                       "id":  4,
+                       "options":  {
+                                       "colorMode":  "background",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "center",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto",
+                                       "wideLayout":  true
+                                   },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "editorMode":  "code",
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT COALESCE(sum(row_count), 0) AS value\nFROM dashboard_table_breakdown\nWHERE table_name IN (\u0027data_connections\u0027, \u0027download_runs\u0027, \u0027event_logs\u0027);",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Operational Rows",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "custom":  {
+                                                                           "align":  "left",
+                                                                           "cellOptions":  {
+                                                                                               "type":  "auto"
+                                                                                           },
+                                                                           "inspect":  false
+                                                                       },
+                                                            "links":  [
+
+                                                                      ],
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           }
+                                                        },
+                                           "overrides":  [
+                                                             {
+                                                                 "matcher":  {
+                                                                                 "id":  "byName",
+                                                                                 "options":  "dashboard_url"
+                                                                             },
+                                                                 "properties":  [
+                                                                                    {
+                                                                                        "id":  "custom.hidden",
+                                                                                        "value":  true
+                                                                                    }
+                                                                                ]
+                                                             },
+                                                             {
+                                                                 "matcher":  {
+                                                                                 "id":  "byName",
+                                                                                 "options":  "table_name"
+                                                                             },
+                                                                 "properties":  [
+                                                                                    {
+                                                                                        "id":  "links",
+                                                                                        "value":  [
+                                                                                                      {
+                                                                                                          "targetBlank":  false,
+                                                                                                          "title":  "Open table search dashboard",
+                                                                                                          "url":  "${__data.fields.dashboard_url}"
+                                                                                                      }
+                                                                                                  ]
+                                                                                    }
+                                                                                ]
+                                                             }
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  12,
+                                       "w":  24,
+                                       "x":  0,
+                                       "y":  4
+                                   },
+                       "id":  10,
+                       "options":  {
+                                       "cellHeight":  "sm",
+                                       "footer":  {
+                                                      "countRows":  false,
+                                                      "fields":  "",
+                                                      "reducer":  [
+                                                                      "sum"
+                                                                  ],
+                                                      "show":  false
+                                                  },
+                                       "showHeader":  true
+                                   },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "editorMode":  "code",
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "WITH table_catalog(table_name, description, data_found, primary_time_column, dashboard_url) AS (\n  VALUES\n    (\u0027data_connections\u0027, \u0027Configured data sources and their connection health.\u0027, \u0027Connection names, source types, health status, sync timestamps, and connection metadata.\u0027, \u0027updated_at\u0027, \u0027/d/openfdb-table-data-connections/openfdb-table-data-connections\u0027),\n    (\u0027download_runs\u0027, \u0027Downloader attempts for nflverse releases and RSS feeds.\u0027, \u0027Run status, source metadata, dataset and season, asset names, URLs, hashes, row counts, timings, and errors.\u0027, \u0027started_at\u0027, \u0027/d/openfdb-table-download-runs/openfdb-table-download-runs\u0027),\n    (\u0027event_logs\u0027, \u0027Operational events emitted by OpenFDB services.\u0027, \u0027Event timestamps, levels, service names, event types, messages, run IDs, and structured metadata.\u0027, \u0027event_time\u0027, \u0027/d/openfdb-table-event-logs/openfdb-table-event-logs\u0027),\n    (\u0027nflverse_records\u0027, \u0027Raw imported nflverse rows stored as JSONB payloads.\u0027, \u0027Dataset name, season, source key, source URL, release metadata, row hashes, import run IDs, first/last seen timestamps, and complete row payload JSON.\u0027, \u0027last_seen_at\u0027, \u0027/d/openfdb-table-nflverse-records/openfdb-table-nflverse-records\u0027),\n    (\u0027rss_feed_items\u0027, \u0027Imported RSS feed entries keyed by feed URL and item ID.\u0027, \u0027Feed URLs and titles, item IDs, article titles, links, published dates, summaries, payload JSON, and first/last seen timestamps.\u0027, \u0027published_at\u0027, \u0027/d/openfdb-table-rss-feed-items/openfdb-table-rss-feed-items\u0027)\n)\nSELECT\n  c.table_name,\n  c.description,\n  c.data_found,\n  COALESCE(b.row_count, 0) AS row_count,\n  b.total_size,\n  c.primary_time_column,\n  c.dashboard_url\nFROM table_catalog c\nLEFT JOIN dashboard_table_breakdown b ON b.table_name = c.table_name\nORDER BY c.table_name;",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Table Search Directory",
+                       "type":  "table"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "custom":  {
+                                                                           "align":  "left",
+                                                                           "cellOptions":  {
+                                                                                               "type":  "auto"
+                                                                                           },
+                                                                           "inspect":  false
+                                                                       },
+                                                            "links":  [
+
+                                                                      ],
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           }
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  9,
+                                       "w":  24,
+                                       "x":  0,
+                                       "y":  16
+                                   },
+                       "id":  11,
+                       "options":  {
+                                       "cellHeight":  "sm",
+                                       "footer":  {
+                                                      "countRows":  false,
+                                                      "fields":  "",
+                                                      "reducer":  [
+                                                                      "sum"
+                                                                  ],
+                                                      "show":  false
+                                                  },
+                                       "showHeader":  true
+                                   },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "editorMode":  "code",
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT table_name, column_count, row_count, index_count, total_size, last_vacuum, last_autovacuum, last_analyze, last_autoanalyze\nFROM dashboard_table_breakdown\nWHERE table_name IN (\u0027data_connections\u0027, \u0027download_runs\u0027, \u0027nflverse_records\u0027, \u0027rss_feed_items\u0027, \u0027event_logs\u0027)\nORDER BY row_count DESC, table_name;",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Table Storage Breakdown",
+                       "type":  "table"
+                   }
+               ],
+    "schemaVersion":  39,
+    "tags":  [
+                 "openfdb",
+                 "tables",
+                 "directory"
+             ],
+    "templating":  {
+                       "list":  [
+
+                                ]
+                   },
+    "time":  {
+                 "from":  "now-5y",
+                 "to":  "now"
+             },
+    "timepicker":  {
+
+                   },
+    "timezone":  "browser",
+    "title":  "OpenFDB Table Directory",
+    "uid":  "openfdb-table-directory",
+    "version":  1,
+    "weekStart":  ""
+}

@@ -1,0 +1,957 @@
+{
+    "annotations":  {
+                        "list":  [
+                                     {
+                                         "builtIn":  1,
+                                         "datasource":  {
+                                                            "type":  "grafana",
+                                                            "uid":  "-- Grafana --"
+                                                        },
+                                         "enable":  true,
+                                         "hide":  true,
+                                         "iconColor":  "rgba(0, 211, 255, 1)",
+                                         "name":  "Annotations \u0026 Alerts",
+                                         "type":  "dashboard"
+                                     }
+                                 ]
+                    },
+    "editable":  true,
+    "fiscalYearStartMonth":  0,
+    "graphTooltip":  0,
+    "id":  null,
+    "links":  [
+                  {
+                      "asDropdown":  false,
+                      "icon":  "external link",
+                      "includeVars":  false,
+                      "keepTime":  false,
+                      "tags":  [
+
+                               ],
+                      "targetBlank":  false,
+                      "title":  "Player Broadcast Overview",
+                      "tooltip":  "",
+                      "type":  "link",
+                      "url":  "/d/openfdb-player-broadcast-overview/openfdb-player-broadcast-overview?var-season=2025\u0026var-game_type=${game_type}\u0026var-player=${player}"
+                  }
+              ],
+    "panels":  [
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "links":  [
+
+                                                                      ],
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           }
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  8,
+                                       "x":  0,
+                                       "y":  0
+                                   },
+                       "id":  1,
+                       "options":  {
+                                       "colorMode":  "value",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "auto",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto"
+                                   },
+                       "pluginVersion":  "10.4.0",
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT concat(player_name, \u0027 / \u0027, position_group, \u0027 / \u0027, teams, \u0027 / \u0027, first_season, \u0027-\u0027, last_season) AS value\nFROM dashboard_analyst_player_career_stats\nWHERE player_id = ${player:sqlstring}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = ${position_group:sqlstring};",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Selected Player",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           }
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  4,
+                                       "x":  8,
+                                       "y":  0
+                                   },
+                       "id":  2,
+                       "options":  {
+                                       "colorMode":  "value",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "auto",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto"
+                                   },
+                       "pluginVersion":  "10.4.0",
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT seasons AS value\nFROM dashboard_analyst_player_career_stats\nWHERE player_id = ${player:sqlstring}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = ${position_group:sqlstring};",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Seasons",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           }
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  4,
+                                       "x":  12,
+                                       "y":  0
+                                   },
+                       "id":  3,
+                       "options":  {
+                                       "colorMode":  "value",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "auto",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto"
+                                   },
+                       "pluginVersion":  "10.4.0",
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT games AS value\nFROM dashboard_analyst_player_career_stats\nWHERE player_id = ${player:sqlstring}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = ${position_group:sqlstring};",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Games",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           }
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  4,
+                                       "x":  16,
+                                       "y":  0
+                                   },
+                       "id":  4,
+                       "options":  {
+                                       "colorMode":  "value",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "auto",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto"
+                                   },
+                       "pluginVersion":  "10.4.0",
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT teams AS value\nFROM dashboard_analyst_player_career_stats\nWHERE player_id = ${player:sqlstring}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = ${position_group:sqlstring};",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Teams",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           }
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  4,
+                                       "x":  20,
+                                       "y":  0
+                                   },
+                       "id":  5,
+                       "options":  {
+                                       "colorMode":  "value",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "auto",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto"
+                                   },
+                       "pluginVersion":  "10.4.0",
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT concat(first_season, \u0027-\u0027, last_season) AS value\nFROM dashboard_analyst_player_career_stats\nWHERE player_id = ${player:sqlstring}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = ${position_group:sqlstring};",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Career Span",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "none"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  4,
+                                       "x":  0,
+                                       "y":  4
+                                   },
+                       "id":  6,
+                       "options":  {
+                                       "colorMode":  "value",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "auto",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto"
+                                   },
+                       "pluginVersion":  "10.4.0",
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT CASE\n  WHEN position_group = \u0027QB\u0027 THEN passing_yards\n  WHEN position_group = \u0027RB\u0027 THEN rushing_yards\n  ELSE receiving_yards\nEND AS value\nFROM dashboard_analyst_player_career_stats\nWHERE player_id = ${player:sqlstring}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = ${position_group:sqlstring};",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Career Yards",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           }
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  4,
+                                       "x":  4,
+                                       "y":  4
+                                   },
+                       "id":  7,
+                       "options":  {
+                                       "colorMode":  "value",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "auto",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto"
+                                   },
+                       "pluginVersion":  "10.4.0",
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT CASE\n  WHEN position_group = \u0027QB\u0027 THEN passing_touchdowns\n  WHEN position_group = \u0027RB\u0027 THEN rushing_touchdowns\n  ELSE receiving_touchdowns\nEND AS value\nFROM dashboard_analyst_player_career_stats\nWHERE player_id = ${player:sqlstring}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = ${position_group:sqlstring};",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Career TD",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           }
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  4,
+                                       "x":  8,
+                                       "y":  4
+                                   },
+                       "id":  8,
+                       "options":  {
+                                       "colorMode":  "value",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "auto",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto"
+                                   },
+                       "pluginVersion":  "10.4.0",
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT CASE\n  WHEN position_group = \u0027QB\u0027 THEN pass_attempts + sacks\n  WHEN position_group = \u0027RB\u0027 THEN carries\n  ELSE targets\nEND AS value\nFROM dashboard_analyst_player_career_stats\nWHERE player_id = ${player:sqlstring}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = ${position_group:sqlstring};",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Career Volume",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           }
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  4,
+                                       "x":  12,
+                                       "y":  4
+                                   },
+                       "id":  9,
+                       "options":  {
+                                       "colorMode":  "value",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "auto",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto"
+                                   },
+                       "pluginVersion":  "10.4.0",
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT CASE\n  WHEN position_group = \u0027QB\u0027 THEN completions\n  WHEN position_group = \u0027RB\u0027 THEN carries\n  ELSE receptions\nEND AS value\nFROM dashboard_analyst_player_career_stats\nWHERE player_id = ${player:sqlstring}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = ${position_group:sqlstring};",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Key Count",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "decimals":  2,
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "none"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  4,
+                                       "x":  16,
+                                       "y":  4
+                                   },
+                       "id":  10,
+                       "options":  {
+                                       "colorMode":  "value",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "auto",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto"
+                                   },
+                       "pluginVersion":  "10.4.0",
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT CASE\n  WHEN position_group = \u0027QB\u0027 THEN yards_per_pass_attempt\n  WHEN position_group = \u0027RB\u0027 THEN yards_per_carry\n  ELSE yards_per_target\nEND AS value\nFROM dashboard_analyst_player_career_stats\nWHERE player_id = ${player:sqlstring}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = ${position_group:sqlstring};",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Efficiency",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "decimals":  2,
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "none"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  4,
+                                       "x":  20,
+                                       "y":  4
+                                   },
+                       "id":  11,
+                       "options":  {
+                                       "colorMode":  "value",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "auto",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto"
+                                   },
+                       "pluginVersion":  "10.4.0",
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT total_epa AS value\nFROM dashboard_analyst_player_career_stats\nWHERE player_id = ${player:sqlstring}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = ${position_group:sqlstring};",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Career EPA",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "thresholds"
+                                                                      },
+                                                            "custom":  {
+                                                                           "align":  "center",
+                                                                           "cellOptions":  {
+                                                                                               "type":  "auto"
+                                                                                           },
+                                                                           "inspect":  false
+                                                                       },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           }
+                                                        },
+                                           "overrides":  [
+                                                             {
+                                                                 "matcher":  {
+                                                                                 "id":  "byName",
+                                                                                 "options":  "season"
+                                                                             },
+                                                                 "properties":  [
+                                                                                    {
+                                                                                        "id":  "links",
+                                                                                        "value":  [
+                                                                                                      {
+                                                                                                          "targetBlank":  false,
+                                                                                                          "title":  "Open player broadcast overview",
+                                                                                                          "url":  "/d/openfdb-player-broadcast-overview/openfdb-player-broadcast-overview?var-season=${__data.fields.season}\u0026var-game_type=${game_type}\u0026var-player=${player}"
+                                                                                                      }
+                                                                                                  ]
+                                                                                    }
+                                                                                ]
+                                                             }
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  16,
+                                       "w":  24,
+                                       "x":  0,
+                                       "y":  8
+                                   },
+                       "id":  12,
+                       "options":  {
+                                       "cellHeight":  "lg",
+                                       "footer":  {
+                                                      "countRows":  false,
+                                                      "fields":  "",
+                                                      "reducer":  [
+                                                                      "sum"
+                                                                  ],
+                                                      "show":  false
+                                                  },
+                                       "showHeader":  true
+                                   },
+                       "pluginVersion":  "10.4.0",
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "WITH selected AS (\n  SELECT *\n  FROM dashboard_analyst_player_season_stats\n  WHERE player_id = ${player:sqlstring}\n    AND (${game_type:sqlstring} = \u0027All\u0027 OR game_type = ${game_type:sqlstring})\n    AND (\n      (${position_group:sqlstring} = \u0027QB\u0027 AND role = \u0027QB\u0027)\n      OR (${position_group:sqlstring} = \u0027RB\u0027 AND role = \u0027Rusher\u0027 AND position IN (\u0027RB\u0027, \u0027FB\u0027))\n      OR (${position_group:sqlstring} = \u0027WR\u0027 AND role = \u0027Receiver\u0027 AND position = \u0027WR\u0027)\n      OR (${position_group:sqlstring} = \u0027TE\u0027 AND role = \u0027Receiver\u0027 AND position = \u0027TE\u0027)\n    )\n)\nSELECT\n  season,\n  string_agg(DISTINCT team, \u0027, \u0027 ORDER BY team) AS teams,\n  sum(games)::integer AS games,\n  CASE\n    WHEN ${position_group:sqlstring} = \u0027QB\u0027 THEN sum(pass_attempts + sacks)::integer\n    WHEN ${position_group:sqlstring} = \u0027RB\u0027 THEN sum(carries)::integer\n    ELSE sum(targets)::integer\n  END AS volume,\n  CASE\n    WHEN ${position_group:sqlstring} = \u0027QB\u0027 THEN sum(completions)::integer\n    WHEN ${position_group:sqlstring} = \u0027RB\u0027 THEN sum(carries)::integer\n    ELSE sum(receptions)::integer\n  END AS key_count,\n  CASE\n    WHEN ${position_group:sqlstring} = \u0027QB\u0027 THEN sum(passing_yards)::integer\n    WHEN ${position_group:sqlstring} = \u0027RB\u0027 THEN sum(rushing_yards)::integer\n    ELSE sum(receiving_yards)::integer\n  END AS yards,\n  CASE\n    WHEN ${position_group:sqlstring} = \u0027QB\u0027 THEN sum(passing_touchdowns)::integer\n    WHEN ${position_group:sqlstring} = \u0027RB\u0027 THEN sum(rushing_touchdowns)::integer\n    ELSE sum(receiving_touchdowns)::integer\n  END AS touchdowns,\n  round(sum(total_epa), 2) AS total_epa,\n  CASE\n    WHEN ${position_group:sqlstring} = \u0027QB\u0027 THEN round(sum(passing_yards)::numeric / NULLIF(sum(pass_attempts), 0), 2)\n    WHEN ${position_group:sqlstring} = \u0027RB\u0027 THEN round(sum(rushing_yards)::numeric / NULLIF(sum(carries), 0), 2)\n    ELSE round(sum(receiving_yards)::numeric / NULLIF(sum(targets), 0), 2)\n  END AS efficiency,\n  sum(explosive_runs + explosive_receptions)::integer AS explosives\nFROM selected\nGROUP BY season\nORDER BY season DESC;",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Every Season",
+                       "type":  "table"
+                   }
+               ],
+    "refresh":  "5m",
+    "schemaVersion":  39,
+    "tags":  [
+                 "openfdb",
+                 "football",
+                 "player",
+                 "career"
+             ],
+    "templating":  {
+                       "list":  [
+                                    {
+                                        "current":  {
+                                                        "selected":  true,
+                                                        "text":  "REG",
+                                                        "value":  "REG"
+                                                    },
+                                        "hide":  0,
+                                        "includeAll":  false,
+                                        "label":  "Game Type",
+                                        "multi":  false,
+                                        "name":  "game_type",
+                                        "options":  [
+                                                        {
+                                                            "selected":  true,
+                                                            "text":  "REG",
+                                                            "value":  "REG"
+                                                        },
+                                                        {
+                                                            "selected":  false,
+                                                            "text":  "POST",
+                                                            "value":  "POST"
+                                                        },
+                                                        {
+                                                            "selected":  false,
+                                                            "text":  "All",
+                                                            "value":  "All"
+                                                        }
+                                                    ],
+                                        "query":  "REG,POST,All",
+                                        "skipUrlSync":  false,
+                                        "type":  "custom"
+                                    },
+                                    {
+                                        "current":  {
+                                                        "selected":  true,
+                                                        "text":  "WR",
+                                                        "value":  "WR"
+                                                    },
+                                        "hide":  0,
+                                        "includeAll":  false,
+                                        "label":  "Position",
+                                        "multi":  false,
+                                        "name":  "position_group",
+                                        "options":  [
+                                                        {
+                                                            "selected":  false,
+                                                            "text":  "QB",
+                                                            "value":  "QB"
+                                                        },
+                                                        {
+                                                            "selected":  false,
+                                                            "text":  "RB",
+                                                            "value":  "RB"
+                                                        },
+                                                        {
+                                                            "selected":  true,
+                                                            "text":  "WR",
+                                                            "value":  "WR"
+                                                        },
+                                                        {
+                                                            "selected":  false,
+                                                            "text":  "TE",
+                                                            "value":  "TE"
+                                                        }
+                                                    ],
+                                        "query":  "QB,RB,WR,TE",
+                                        "skipUrlSync":  false,
+                                        "type":  "custom"
+                                    },
+                                    {
+                                        "current":  {
+                                                        "selected":  true,
+                                                        "text":  "A.J. Brown / PHI, TEN / 00-0035676",
+                                                        "value":  "00-0035676"
+                                                    },
+                                        "datasource":  {
+                                                           "type":  "grafana-postgresql-datasource",
+                                                           "uid":  "openfdb-postgres"
+                                                       },
+                                        "definition":  "SELECT concat(player_name, \u0027 / \u0027, teams, \u0027 / \u0027, player_id) AS __text, player_id AS __value\nFROM dashboard_analyst_player_career_stats\nWHERE game_type = ${game_type:sqlstring}\n  AND position_group = ${position_group:sqlstring}\nORDER BY player_name;",
+                                        "hide":  0,
+                                        "includeAll":  false,
+                                        "label":  "Player",
+                                        "multi":  false,
+                                        "name":  "player",
+                                        "options":  [
+
+                                                    ],
+                                        "query":  "SELECT concat(player_name, \u0027 / \u0027, teams, \u0027 / \u0027, player_id) AS __text, player_id AS __value\nFROM dashboard_analyst_player_career_stats\nWHERE game_type = ${game_type:sqlstring}\n  AND position_group = ${position_group:sqlstring}\nORDER BY player_name;",
+                                        "refresh":  1,
+                                        "regex":  "",
+                                        "skipUrlSync":  false,
+                                        "sort":  1,
+                                        "type":  "query"
+                                    }
+                                ]
+                   },
+    "time":  {
+                 "from":  "now-6h",
+                 "to":  "now"
+             },
+    "timepicker":  {
+
+                   },
+    "timezone":  "browser",
+    "title":  "OpenFDB Player Career Overview",
+    "uid":  "openfdb-player-career-overview",
+    "version":  3,
+    "weekStart":  ""
+}

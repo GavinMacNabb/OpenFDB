@@ -1,0 +1,560 @@
+{
+    "annotations":  {
+                        "list":  [
+                                     {
+                                         "builtIn":  1,
+                                         "datasource":  {
+                                                            "type":  "grafana",
+                                                            "uid":  "-- Grafana --"
+                                                        },
+                                         "enable":  true,
+                                         "hide":  true,
+                                         "iconColor":  "rgba(0, 211, 255, 1)",
+                                         "name":  "Annotations \u0026 Alerts",
+                                         "type":  "dashboard"
+                                     }
+                                 ]
+                    },
+    "editable":  true,
+    "fiscalYearStartMonth":  0,
+    "graphTooltip":  0,
+    "id":  null,
+    "links":  [
+                  {
+                      "asDropdown":  false,
+                      "icon":  "external link",
+                      "includeVars":  false,
+                      "keepTime":  false,
+                      "tags":  [
+
+                               ],
+                      "targetBlank":  false,
+                      "title":  "Table Directory",
+                      "tooltip":  "",
+                      "type":  "link",
+                      "url":  "/d/openfdb-table-directory/openfdb-table-directory"
+                  },
+                  {
+                      "asDropdown":  false,
+                      "icon":  "external link",
+                      "includeVars":  false,
+                      "keepTime":  false,
+                      "tags":  [
+
+                               ],
+                      "targetBlank":  false,
+                      "title":  "Ingestion Overview",
+                      "tooltip":  "",
+                      "type":  "link",
+                      "url":  "/d/openfdb-overview/openfdb-overview"
+                  }
+              ],
+    "panels":  [
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "fixed"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "blue",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  6,
+                                       "x":  0,
+                                       "y":  0
+                                   },
+                       "id":  1,
+                       "options":  {
+                                       "colorMode":  "background",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "center",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto",
+                                       "wideLayout":  true
+                                   },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "editorMode":  "code",
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT count(*) AS value\nFROM rss_feed_items\nWHERE (${feed:sqlstring} = \u0027All\u0027 OR feed_url = ${feed:sqlstring})\n  AND (NULLIF(${search:sqlstring}, \u0027\u0027) IS NULL OR concat_ws(\u0027 \u0027, id::text, feed_url, feed_title, item_id, title, link, summary, payload::text) ILIKE \u0027%\u0027 || ${search:sqlstring} || \u0027%\u0027);",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Matching Items",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "fixed"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "blue",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  6,
+                                       "x":  6,
+                                       "y":  0
+                                   },
+                       "id":  2,
+                       "options":  {
+                                       "colorMode":  "background",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "center",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto",
+                                       "wideLayout":  true
+                                   },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "editorMode":  "code",
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT count(DISTINCT feed_url) AS value\nFROM rss_feed_items\nWHERE (${feed:sqlstring} = \u0027All\u0027 OR feed_url = ${feed:sqlstring})\n  AND (NULLIF(${search:sqlstring}, \u0027\u0027) IS NULL OR concat_ws(\u0027 \u0027, id::text, feed_url, feed_title, item_id, title, link, summary, payload::text) ILIKE \u0027%\u0027 || ${search:sqlstring} || \u0027%\u0027);",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Feeds",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "fixed"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "blue",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "dateTimeAsIso"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  6,
+                                       "x":  12,
+                                       "y":  0
+                                   },
+                       "id":  3,
+                       "options":  {
+                                       "colorMode":  "background",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "center",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto",
+                                       "wideLayout":  true
+                                   },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "editorMode":  "code",
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT max(published_at) AS value\nFROM rss_feed_items\nWHERE (${feed:sqlstring} = \u0027All\u0027 OR feed_url = ${feed:sqlstring})\n  AND (NULLIF(${search:sqlstring}, \u0027\u0027) IS NULL OR concat_ws(\u0027 \u0027, id::text, feed_url, feed_title, item_id, title, link, summary, payload::text) ILIKE \u0027%\u0027 || ${search:sqlstring} || \u0027%\u0027);",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Latest Published",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "fixed"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "blue",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "dateTimeAsIso"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  6,
+                                       "x":  18,
+                                       "y":  0
+                                   },
+                       "id":  4,
+                       "options":  {
+                                       "colorMode":  "background",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "center",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto",
+                                       "wideLayout":  true
+                                   },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "editorMode":  "code",
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT max(last_seen_at) AS value\nFROM rss_feed_items\nWHERE (${feed:sqlstring} = \u0027All\u0027 OR feed_url = ${feed:sqlstring})\n  AND (NULLIF(${search:sqlstring}, \u0027\u0027) IS NULL OR concat_ws(\u0027 \u0027, id::text, feed_url, feed_title, item_id, title, link, summary, payload::text) ILIKE \u0027%\u0027 || ${search:sqlstring} || \u0027%\u0027);",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Last Seen",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "custom":  {
+                                                                           "align":  "left",
+                                                                           "cellOptions":  {
+                                                                                               "type":  "auto"
+                                                                                           },
+                                                                           "inspect":  false
+                                                                       },
+                                                            "links":  [
+
+                                                                      ],
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           }
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  12,
+                                       "w":  24,
+                                       "x":  0,
+                                       "y":  4
+                                   },
+                       "id":  10,
+                       "options":  {
+                                       "cellHeight":  "sm",
+                                       "footer":  {
+                                                      "countRows":  false,
+                                                      "fields":  "",
+                                                      "reducer":  [
+                                                                      "sum"
+                                                                  ],
+                                                      "show":  false
+                                                  },
+                                       "showHeader":  true
+                                   },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "editorMode":  "code",
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT published_at, feed_title, title, link, summary, feed_url, item_id, first_seen_at, last_seen_at, payload\nFROM rss_feed_items\nWHERE (${feed:sqlstring} = \u0027All\u0027 OR feed_url = ${feed:sqlstring})\n  AND (NULLIF(${search:sqlstring}, \u0027\u0027) IS NULL OR concat_ws(\u0027 \u0027, id::text, feed_url, feed_title, item_id, title, link, summary, payload::text) ILIKE \u0027%\u0027 || ${search:sqlstring} || \u0027%\u0027)\nORDER BY published_at DESC NULLS LAST, last_seen_at DESC\nLIMIT ${limit:raw};",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Feed Item Search Results",
+                       "type":  "table"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "custom":  {
+                                                                           "align":  "left",
+                                                                           "cellOptions":  {
+                                                                                               "type":  "auto"
+                                                                                           },
+                                                                           "inspect":  false
+                                                                       },
+                                                            "links":  [
+
+                                                                      ],
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           }
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  8,
+                                       "w":  24,
+                                       "x":  0,
+                                       "y":  16
+                                   },
+                       "id":  11,
+                       "options":  {
+                                       "cellHeight":  "sm",
+                                       "footer":  {
+                                                      "countRows":  false,
+                                                      "fields":  "",
+                                                      "reducer":  [
+                                                                      "sum"
+                                                                  ],
+                                                      "show":  false
+                                                  },
+                                       "showHeader":  true
+                                   },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "editorMode":  "code",
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT COALESCE(feed_title, feed_url) AS feed, feed_url, count(*) AS items, max(published_at) AS latest_published, max(last_seen_at) AS last_seen_at\nFROM rss_feed_items\nWHERE (${feed:sqlstring} = \u0027All\u0027 OR feed_url = ${feed:sqlstring})\n  AND (NULLIF(${search:sqlstring}, \u0027\u0027) IS NULL OR concat_ws(\u0027 \u0027, id::text, feed_url, feed_title, item_id, title, link, summary, payload::text) ILIKE \u0027%\u0027 || ${search:sqlstring} || \u0027%\u0027)\nGROUP BY COALESCE(feed_title, feed_url), feed_url\nORDER BY items DESC, feed;",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Items By Feed",
+                       "type":  "table"
+                   }
+               ],
+    "schemaVersion":  39,
+    "tags":  [
+                 "openfdb",
+                 "tables"
+             ],
+    "templating":  {
+                       "list":  [
+                                    {
+                                        "current":  {
+                                                        "selected":  true,
+                                                        "text":  "All",
+                                                        "value":  "All"
+                                                    },
+                                        "datasource":  {
+                                                           "type":  "grafana-postgresql-datasource",
+                                                           "uid":  "openfdb-postgres"
+                                                       },
+                                        "definition":  "SELECT \u0027All\u0027 AS __text, \u0027All\u0027 AS __value UNION SELECT DISTINCT COALESCE(feed_title, feed_url) AS __text, feed_url AS __value FROM rss_feed_items ORDER BY 1;",
+                                        "hide":  0,
+                                        "includeAll":  false,
+                                        "label":  "Feed",
+                                        "multi":  false,
+                                        "name":  "feed",
+                                        "options":  [
+
+                                                    ],
+                                        "query":  "SELECT \u0027All\u0027 AS __text, \u0027All\u0027 AS __value UNION SELECT DISTINCT COALESCE(feed_title, feed_url) AS __text, feed_url AS __value FROM rss_feed_items ORDER BY 1;",
+                                        "refresh":  1,
+                                        "regex":  "",
+                                        "skipUrlSync":  false,
+                                        "sort":  0,
+                                        "type":  "query"
+                                    },
+                                    {
+                                        "current":  {
+                                                        "selected":  true,
+                                                        "text":  "",
+                                                        "value":  ""
+                                                    },
+                                        "hide":  0,
+                                        "label":  "Search",
+                                        "name":  "search",
+                                        "options":  [
+                                                        {
+                                                            "selected":  true,
+                                                            "text":  "",
+                                                            "value":  ""
+                                                        }
+                                                    ],
+                                        "query":  "",
+                                        "skipUrlSync":  false,
+                                        "type":  "textbox"
+                                    },
+                                    {
+                                        "current":  {
+                                                        "selected":  true,
+                                                        "text":  "100",
+                                                        "value":  "100"
+                                                    },
+                                        "hide":  0,
+                                        "includeAll":  false,
+                                        "label":  "Limit",
+                                        "multi":  false,
+                                        "name":  "limit",
+                                        "options":  [
+                                                        {
+                                                            "selected":  true,
+                                                            "text":  "100",
+                                                            "value":  "100"
+                                                        },
+                                                        {
+                                                            "selected":  false,
+                                                            "text":  "250",
+                                                            "value":  "250"
+                                                        },
+                                                        {
+                                                            "selected":  false,
+                                                            "text":  "500",
+                                                            "value":  "500"
+                                                        },
+                                                        {
+                                                            "selected":  false,
+                                                            "text":  "1000",
+                                                            "value":  "1000"
+                                                        }
+                                                    ],
+                                        "query":  "100,250,500,1000",
+                                        "skipUrlSync":  false,
+                                        "type":  "custom"
+                                    }
+                                ]
+                   },
+    "time":  {
+                 "from":  "now-5y",
+                 "to":  "now"
+             },
+    "timepicker":  {
+
+                   },
+    "timezone":  "browser",
+    "title":  "OpenFDB Table Search - RSS Feed Items",
+    "uid":  "openfdb-table-rss-feed-items",
+    "version":  1,
+    "weekStart":  ""
+}

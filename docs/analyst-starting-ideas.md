@@ -20,6 +20,7 @@ OpenFDB should help an analyst move from raw play-by-play rows to broadcast-read
 - Broadcast Notes: precomputed note candidates such as pass rate, explosive play volume, and late-game EPA.
 - Matchup Card: selected team versus opponent with offensive and defensive situational comparisons.
 - Player Broadcast Overview: QB/RB/WR/TE season leaders, selected player history, team context, and clickable paths back to team and organization dashboards.
+- Organization History Overview and Player Career Overview: all-seasons summaries for team history, player careers, career leaders, and best single seasons.
 
 ## Starter Database Views
 
@@ -36,6 +37,9 @@ These views are intended for filtered dashboard queries, especially season/team 
 - `dashboard_analyst_player_season_stats` summarizes QB, rushing, and receiving production by player, season, team, and game type.
 - `dashboard_analyst_position_season_leaders` ranks QB/RB/WR/TE seasons by production while exposing efficiency context.
 - `dashboard_analyst_team_season_media_summary` combines record context with offensive identity, EPA, scoring, turnovers, and pass/rush mix.
+- `dashboard_analyst_team_all_seasons_summary` aggregates organization performance across every imported season.
+- `dashboard_analyst_player_career_stats` aggregates player production across every imported season.
+- `dashboard_analyst_position_career_leaders` ranks QB/RB/WR/TE careers by production.
 
 ## Next Build Steps
 

@@ -4,6 +4,74 @@ All notable changes to OpenFDB should be documented in this file.
 
 The project uses semantic versioning. Update this file in the same change as any code, schema, infrastructure, script, or documentation update.
 
+## [0.1.12] - 2026-05-03
+
+### Added
+
+- Added a master `OpenFDB Table Directory` Grafana dashboard with links, row counts, storage details, and short descriptions for the current primary Postgres tables.
+- Added searchable table dashboards for `data_connections`, `download_runs`, `nflverse_records`, `rss_feed_items`, and `event_logs`.
+
+### Changed
+
+- Documented the raw table search dashboard collection and bumped the documented project version to `0.1.12`.
+
+## [0.1.11] - 2026-05-03
+
+### Added
+
+- Added the `OpenFDB NFL Team Overall Stats` dashboard for selected-organization career totals, all-team summaries, division totals, scoring leaders, and best single-season team results.
+
+### Changed
+
+- Linked the NFL organizations and organization history dashboards to the new team overall stats dashboard.
+- Documented the new team overall stats dashboard and bumped the documented project version to `0.1.11`.
+
+## [0.1.10] - 2026-05-03
+
+### Changed
+
+- Focused the `OpenFDB Player Career Overview` dashboard on the selected player's career stat blocks and season-by-season history.
+- Removed league-wide player leaderboards from the player career dashboard to avoid expensive all-NFL stat context.
+- Changed player-season analyst stats to an indexed materialized view so selected-player season history panels can read precomputed aggregates.
+- Replaced the selected-player career rank stat with a career span stat so players outside leaderboard thresholds still show a value.
+- Removed position-specific blank season-rate cells from the player career season history table.
+- Documented focused player career dashboard behavior and bumped the documented project version to `0.1.10`.
+
+## [0.1.9] - 2026-05-03
+
+### Added
+
+- Added a dedicated `OpenFDB Players` Grafana dashboard collection for player-focused dashboards.
+
+### Changed
+
+- Moved the `OpenFDB Player Career Overview` dashboard into the player collection.
+- Changed the player career overview from a single selected-player career table row into separate career stat blocks.
+- Enlarged the selected-player season history panel so every season appears as roomy season-level stat cells.
+- Documented the player dashboard collection and bumped the documented project version to `0.1.9`.
+
+## [0.1.8] - 2026-05-03
+
+### Added
+
+- Added all-seasons organization and indexed player career analyst aggregate views.
+- Added the `OpenFDB Organization History Overview` dashboard for aggregate team history and best team seasons.
+- Added the `OpenFDB Player Career Overview` dashboard for career leaders, selected player career summaries, and best single seasons.
+
+### Changed
+
+- Added links between season-specific and all-seasons organization/player dashboards.
+- Simplified player broadcast leaderboard and team-summary table columns so panels fit more cleanly.
+- Set explicit dashboard defaults for season, team, and player variables so stat panels populate on first load.
+- Documented all-seasons organization/player workflows and bumped the documented project version to `0.1.8`.
+
+## [0.1.7] - 2026-05-03
+
+### Changed
+
+- Changed NFL, team season, and player broadcast dashboard season selectors to always prioritize 2025 as the default season.
+- Documented the fixed 2025 season default behavior and bumped the documented project version to `0.1.7`.
+
 ## [0.1.6] - 2026-05-03
 
 ### Added

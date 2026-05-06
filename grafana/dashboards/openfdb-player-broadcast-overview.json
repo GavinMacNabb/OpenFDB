@@ -43,6 +43,18 @@
       "tooltip": "",
       "type": "link",
       "url": "/d/openfdb-team-season-overview/openfdb-team-season-overview?var-season=${season}&var-team=${team}"
+    },
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": false,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Player Career Overview",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/openfdb-player-career-overview/openfdb-player-career-overview?var-game_type=${game_type}&var-position_group=${position_group}&var-player=${player}"
     }
   ],
   "panels": [
@@ -546,7 +558,7 @@
           },
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  season,\n  game_type,\n  rank,\n  player_name,\n  player_id,\n  team,\n  receptions,\n  targets,\n  receiving_yards,\n  receiving_touchdowns,\n  yards_per_target,\n  air_yards,\n  yards_after_catch,\n  total_epa,\n  epa_per_target\nFROM dashboard_analyst_position_season_leaders\nWHERE season = ${season:raw}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = 'WR'\nORDER BY rank\nLIMIT 10;",
+          "rawSql": "SELECT rank, player_name, player_id, team, receptions, targets, receiving_yards, receiving_touchdowns, total_epa\nFROM dashboard_analyst_position_season_leaders\nWHERE season = ${season:raw}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = 'WR'\nORDER BY rank\nLIMIT 10;",
           "refId": "A"
         }
       ],
@@ -648,7 +660,7 @@
           },
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  season,\n  game_type,\n  rank,\n  player_name,\n  player_id,\n  team,\n  carries,\n  rushing_yards,\n  rushing_touchdowns,\n  yards_per_carry,\n  explosive_runs,\n  total_epa,\n  epa_per_carry\nFROM dashboard_analyst_position_season_leaders\nWHERE season = ${season:raw}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = 'RB'\nORDER BY rank\nLIMIT 10;",
+          "rawSql": "SELECT rank, player_name, player_id, team, carries, rushing_yards, rushing_touchdowns, total_epa\nFROM dashboard_analyst_position_season_leaders\nWHERE season = ${season:raw}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = 'RB'\nORDER BY rank\nLIMIT 10;",
           "refId": "A"
         }
       ],
@@ -750,7 +762,7 @@
           },
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  season,\n  game_type,\n  rank,\n  player_name,\n  player_id,\n  team,\n  completions,\n  pass_attempts,\n  completion_rate,\n  passing_yards,\n  passing_touchdowns,\n  interceptions,\n  sacks,\n  total_epa,\n  epa_per_dropback\nFROM dashboard_analyst_position_season_leaders\nWHERE season = ${season:raw}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = 'QB'\nORDER BY rank\nLIMIT 10;",
+          "rawSql": "SELECT rank, player_name, player_id, team, completions, pass_attempts, passing_yards, passing_touchdowns, interceptions, total_epa\nFROM dashboard_analyst_position_season_leaders\nWHERE season = ${season:raw}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = 'QB'\nORDER BY rank\nLIMIT 10;",
           "refId": "A"
         }
       ],
@@ -852,7 +864,7 @@
           },
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  season,\n  game_type,\n  rank,\n  player_name,\n  player_id,\n  team,\n  receptions,\n  targets,\n  receiving_yards,\n  receiving_touchdowns,\n  yards_per_target,\n  air_yards,\n  yards_after_catch,\n  total_epa,\n  epa_per_target\nFROM dashboard_analyst_position_season_leaders\nWHERE season = ${season:raw}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = 'TE'\nORDER BY rank\nLIMIT 10;",
+          "rawSql": "SELECT rank, player_name, player_id, team, receptions, targets, receiving_yards, receiving_touchdowns, total_epa\nFROM dashboard_analyst_position_season_leaders\nWHERE season = ${season:raw}\n  AND game_type = ${game_type:sqlstring}\n  AND position_group = 'TE'\nORDER BY rank\nLIMIT 10;",
           "refId": "A"
         }
       ],
@@ -936,7 +948,7 @@
           },
           "format": "table",
           "rawQuery": true,
-          "rawSql": "SELECT\n  season,\n  game_type,\n  team_name,\n  team,\n  conference,\n  division,\n  games,\n  wins,\n  losses,\n  ties,\n  points_for,\n  points_against,\n  point_diff,\n  plays,\n  yards,\n  yards_per_play,\n  total_epa,\n  success_rate,\n  pass_rate,\n  rush_rate,\n  touchdowns,\n  turnovers,\n  sacks\nFROM dashboard_analyst_team_season_media_summary\nWHERE season = ${season:raw}\n  AND game_type = ${game_type:sqlstring}\n  AND team = ${team:sqlstring};",
+          "rawSql": "SELECT team_name, team, concat(wins, '-', losses, CASE WHEN ties > 0 THEN concat('-', ties) ELSE '' END) AS record, points_for, point_diff, yards_per_play, total_epa, pass_rate, touchdowns, turnovers\nFROM dashboard_analyst_team_season_media_summary\nWHERE season = ${season:raw}\n  AND game_type = ${game_type:sqlstring}\n  AND team = ${team:sqlstring};",
           "refId": "A"
         }
       ],
@@ -1039,19 +1051,23 @@
   "templating": {
     "list": [
       {
-        "current": {},
+        "current": {
+          "selected": true,
+          "text": "2025",
+          "value": "2025"
+        },
         "datasource": {
           "type": "grafana-postgresql-datasource",
           "uid": "openfdb-postgres"
         },
-        "definition": "WITH default_season AS (\n  SELECT CASE\n    WHEN EXISTS (\n      SELECT 1\n      FROM nflverse_records\n      WHERE dataset = 'pbp'\n        AND season = 2026\n        AND payload->>'week' = '1'\n    ) THEN 2026\n    ELSE 2025\n  END AS season\n)\nSELECT season::text AS __text, season::text AS __value\nFROM dashboard_explorer_seasons\nORDER BY CASE WHEN season = (SELECT season FROM default_season) THEN 0 ELSE 1 END, season DESC;",
+        "definition": "SELECT season::text AS __text, season::text AS __value\nFROM dashboard_explorer_seasons\nORDER BY CASE WHEN season = 2025 THEN 0 ELSE 1 END, season DESC;",
         "hide": 0,
         "includeAll": false,
         "label": "Season",
         "multi": false,
         "name": "season",
         "options": [],
-        "query": "WITH default_season AS (\n  SELECT CASE\n    WHEN EXISTS (\n      SELECT 1\n      FROM nflverse_records\n      WHERE dataset = 'pbp'\n        AND season = 2026\n        AND payload->>'week' = '1'\n    ) THEN 2026\n    ELSE 2025\n  END AS season\n)\nSELECT season::text AS __text, season::text AS __value\nFROM dashboard_explorer_seasons\nORDER BY CASE WHEN season = (SELECT season FROM default_season) THEN 0 ELSE 1 END, season DESC;",
+        "query": "SELECT season::text AS __text, season::text AS __value\nFROM dashboard_explorer_seasons\nORDER BY CASE WHEN season = 2025 THEN 0 ELSE 1 END, season DESC;",
         "refresh": 1,
         "regex": "",
         "skipUrlSync": false,
@@ -1091,7 +1107,11 @@
         "type": "custom"
       },
       {
-        "current": {},
+        "current": {
+          "selected": true,
+          "text": "Arizona Cardinals",
+          "value": "ARI"
+        },
         "datasource": {
           "type": "grafana-postgresql-datasource",
           "uid": "openfdb-postgres"
@@ -1148,7 +1168,11 @@
         "type": "custom"
       },
       {
-        "current": {},
+        "current": {
+          "selected": true,
+          "text": "Marvin Harrison Jr. / WR / 00-0039849",
+          "value": "00-0039849"
+        },
         "datasource": {
           "type": "grafana-postgresql-datasource",
           "uid": "openfdb-postgres"

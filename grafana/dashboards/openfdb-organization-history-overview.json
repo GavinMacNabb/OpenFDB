@@ -1,0 +1,383 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": false,
+      "tags": [],
+      "targetBlank": false,
+      "title": "NFL Organizations",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/openfdb-nfl-organizations/openfdb-nfl-organizations"
+    },
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": false,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Team Season Overview",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/openfdb-team-season-overview/openfdb-team-season-overview?var-season=2025&var-team=${team}"
+    },
+    {
+      "asDropdown": false,
+      "icon": "external link",
+      "includeVars": false,
+      "keepTime": false,
+      "tags": [],
+      "targetBlank": false,
+      "title": "Team Overall Stats",
+      "tooltip": "",
+      "type": "link",
+      "url": "/d/openfdb-nfl-team-overall-stats/openfdb-nfl-team-overall-stats?var-game_type=${game_type}&var-team=${team}"
+    }
+  ],
+  "panels": [
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "openfdb-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "team"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Open team season overview",
+                    "url": "/d/openfdb-team-season-overview/openfdb-team-season-overview?var-season=2025&var-team=${__data.fields.team}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 13,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "10.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "openfdb-postgres"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT team_name, team, seasons, concat(wins, '-', losses, CASE WHEN ties > 0 THEN concat('-', ties) ELSE '' END) AS record, win_pct, points_per_game, points_allowed_per_game, point_diff\nFROM dashboard_analyst_team_all_seasons_summary\nWHERE game_type = ${game_type:sqlstring}\nORDER BY wins DESC, win_pct DESC, team_name;",
+          "refId": "A"
+        }
+      ],
+      "title": "Organization All-Seasons Summary",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "openfdb-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "season"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Open team season overview",
+                    "url": "/d/openfdb-team-season-overview/openfdb-team-season-overview?var-season=${__data.fields.season}&var-team=${team}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 12,
+        "x": 0,
+        "y": 13
+      },
+      "id": 2,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "10.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "openfdb-postgres"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT season, concat(wins, '-', losses, CASE WHEN ties > 0 THEN concat('-', ties) ELSE '' END) AS record, points_for, points_against, point_diff\nFROM dashboard_explorer_team_summaries\nWHERE team = ${team:sqlstring}\n  AND game_type = ${game_type:sqlstring}\nORDER BY season DESC;",
+          "refId": "A"
+        }
+      ],
+      "title": "Selected Organization By Season",
+      "type": "table"
+    },
+    {
+      "datasource": {
+        "type": "grafana-postgresql-datasource",
+        "uid": "openfdb-postgres"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "custom": {
+            "align": "auto",
+            "cellOptions": {
+              "type": "auto"
+            },
+            "inspect": false
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": [
+          {
+            "matcher": {
+              "id": "byName",
+              "options": "team"
+            },
+            "properties": [
+              {
+                "id": "links",
+                "value": [
+                  {
+                    "targetBlank": false,
+                    "title": "Open team season overview",
+                    "url": "/d/openfdb-team-season-overview/openfdb-team-season-overview?var-season=${__data.fields.season}&var-team=${__data.fields.team}"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "gridPos": {
+        "h": 11,
+        "w": 12,
+        "x": 12,
+        "y": 13
+      },
+      "id": 3,
+      "options": {
+        "cellHeight": "sm",
+        "footer": {
+          "countRows": false,
+          "fields": "",
+          "reducer": [
+            "sum"
+          ],
+          "show": false
+        },
+        "showHeader": true
+      },
+      "pluginVersion": "10.4.0",
+      "targets": [
+        {
+          "datasource": {
+            "type": "grafana-postgresql-datasource",
+            "uid": "openfdb-postgres"
+          },
+          "format": "table",
+          "rawQuery": true,
+          "rawSql": "SELECT s.season, COALESCE(o.team_name, s.team) AS team_name, s.team, concat(s.wins, '-', s.losses, CASE WHEN s.ties > 0 THEN concat('-', s.ties) ELSE '' END) AS record, s.points_for, s.point_diff\nFROM dashboard_explorer_team_summaries s\nLEFT JOIN dashboard_nfl_organizations o ON o.team = s.team\nWHERE s.game_type = ${game_type:sqlstring}\nORDER BY s.wins DESC, s.point_diff DESC\nLIMIT 25;",
+          "refId": "A"
+        }
+      ],
+      "title": "Top Organization Seasons",
+      "type": "table"
+    }
+  ],
+  "refresh": "5m",
+  "schemaVersion": 39,
+  "tags": [
+    "openfdb",
+    "football",
+    "organization",
+    "history"
+  ],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "selected": true,
+          "text": "REG",
+          "value": "REG"
+        },
+        "hide": 0,
+        "includeAll": false,
+        "label": "Game Type",
+        "multi": false,
+        "name": "game_type",
+        "options": [
+          {
+            "selected": true,
+            "text": "REG",
+            "value": "REG"
+          },
+          {
+            "selected": false,
+            "text": "POST",
+            "value": "POST"
+          },
+          {
+            "selected": false,
+            "text": "All",
+            "value": "All"
+          }
+        ],
+        "query": "REG,POST,All",
+        "skipUrlSync": false,
+        "type": "custom"
+      },
+      {
+        "current": {
+          "selected": true,
+          "text": "Arizona Cardinals",
+          "value": "ARI"
+        },
+        "datasource": {
+          "type": "grafana-postgresql-datasource",
+          "uid": "openfdb-postgres"
+        },
+        "definition": "SELECT team_name AS __text, team AS __value FROM dashboard_nfl_organizations ORDER BY sort_order;",
+        "hide": 0,
+        "includeAll": false,
+        "label": "Team",
+        "multi": false,
+        "name": "team",
+        "options": [],
+        "query": "SELECT team_name AS __text, team AS __value FROM dashboard_nfl_organizations ORDER BY sort_order;",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "sort": 1,
+        "type": "query"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-6h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "OpenFDB Organization History Overview",
+  "uid": "openfdb-organization-history-overview",
+  "version": 1,
+  "weekStart": ""
+}

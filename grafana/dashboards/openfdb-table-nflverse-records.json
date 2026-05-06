@@ -1,0 +1,586 @@
+{
+    "annotations":  {
+                        "list":  [
+                                     {
+                                         "builtIn":  1,
+                                         "datasource":  {
+                                                            "type":  "grafana",
+                                                            "uid":  "-- Grafana --"
+                                                        },
+                                         "enable":  true,
+                                         "hide":  true,
+                                         "iconColor":  "rgba(0, 211, 255, 1)",
+                                         "name":  "Annotations \u0026 Alerts",
+                                         "type":  "dashboard"
+                                     }
+                                 ]
+                    },
+    "editable":  true,
+    "fiscalYearStartMonth":  0,
+    "graphTooltip":  0,
+    "id":  null,
+    "links":  [
+                  {
+                      "asDropdown":  false,
+                      "icon":  "external link",
+                      "includeVars":  false,
+                      "keepTime":  false,
+                      "tags":  [
+
+                               ],
+                      "targetBlank":  false,
+                      "title":  "Table Directory",
+                      "tooltip":  "",
+                      "type":  "link",
+                      "url":  "/d/openfdb-table-directory/openfdb-table-directory"
+                  },
+                  {
+                      "asDropdown":  false,
+                      "icon":  "external link",
+                      "includeVars":  false,
+                      "keepTime":  false,
+                      "tags":  [
+
+                               ],
+                      "targetBlank":  false,
+                      "title":  "NFL Organizations",
+                      "tooltip":  "",
+                      "type":  "link",
+                      "url":  "/d/openfdb-nfl-organizations/openfdb-nfl-organizations"
+                  }
+              ],
+    "panels":  [
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "fixed"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "blue",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  6,
+                                       "x":  0,
+                                       "y":  0
+                                   },
+                       "id":  1,
+                       "options":  {
+                                       "colorMode":  "background",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "center",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto",
+                                       "wideLayout":  true
+                                   },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "editorMode":  "code",
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT count(*) AS value\nFROM nflverse_records\nWHERE (${dataset:sqlstring} = \u0027All\u0027 OR dataset = ${dataset:sqlstring})\n  AND (${season:sqlstring} = \u0027All\u0027 OR season::text = ${season:sqlstring})\n  AND (NULLIF(${search:sqlstring}, \u0027\u0027) IS NULL OR concat_ws(\u0027 \u0027, id::text, dataset, season::text, source_key, row_hash, source_url, release_tag, asset_name, import_run_id::text, payload::text) ILIKE \u0027%\u0027 || ${search:sqlstring} || \u0027%\u0027);",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Matching Rows",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "fixed"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "blue",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  6,
+                                       "x":  6,
+                                       "y":  0
+                                   },
+                       "id":  2,
+                       "options":  {
+                                       "colorMode":  "background",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "center",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto",
+                                       "wideLayout":  true
+                                   },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "editorMode":  "code",
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT count(DISTINCT dataset) AS value\nFROM nflverse_records\nWHERE (${dataset:sqlstring} = \u0027All\u0027 OR dataset = ${dataset:sqlstring})\n  AND (${season:sqlstring} = \u0027All\u0027 OR season::text = ${season:sqlstring})\n  AND (NULLIF(${search:sqlstring}, \u0027\u0027) IS NULL OR concat_ws(\u0027 \u0027, id::text, dataset, season::text, source_key, row_hash, source_url, release_tag, asset_name, import_run_id::text, payload::text) ILIKE \u0027%\u0027 || ${search:sqlstring} || \u0027%\u0027);",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Datasets",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "fixed"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "blue",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "short"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  6,
+                                       "x":  12,
+                                       "y":  0
+                                   },
+                       "id":  3,
+                       "options":  {
+                                       "colorMode":  "background",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "center",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto",
+                                       "wideLayout":  true
+                                   },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "editorMode":  "code",
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT count(DISTINCT season) AS value\nFROM nflverse_records\nWHERE (${dataset:sqlstring} = \u0027All\u0027 OR dataset = ${dataset:sqlstring})\n  AND (${season:sqlstring} = \u0027All\u0027 OR season::text = ${season:sqlstring})\n  AND (NULLIF(${search:sqlstring}, \u0027\u0027) IS NULL OR concat_ws(\u0027 \u0027, id::text, dataset, season::text, source_key, row_hash, source_url, release_tag, asset_name, import_run_id::text, payload::text) ILIKE \u0027%\u0027 || ${search:sqlstring} || \u0027%\u0027);",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Seasons",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "color":  {
+                                                                          "mode":  "fixed"
+                                                                      },
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "blue",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           },
+                                                            "unit":  "dateTimeAsIso"
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  4,
+                                       "w":  6,
+                                       "x":  18,
+                                       "y":  0
+                                   },
+                       "id":  4,
+                       "options":  {
+                                       "colorMode":  "background",
+                                       "graphMode":  "none",
+                                       "justifyMode":  "center",
+                                       "orientation":  "auto",
+                                       "reduceOptions":  {
+                                                             "calcs":  [
+                                                                           "lastNotNull"
+                                                                       ],
+                                                             "fields":  "",
+                                                             "values":  false
+                                                         },
+                                       "textMode":  "auto",
+                                       "wideLayout":  true
+                                   },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "editorMode":  "code",
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT max(last_seen_at) AS value\nFROM nflverse_records\nWHERE (${dataset:sqlstring} = \u0027All\u0027 OR dataset = ${dataset:sqlstring})\n  AND (${season:sqlstring} = \u0027All\u0027 OR season::text = ${season:sqlstring})\n  AND (NULLIF(${search:sqlstring}, \u0027\u0027) IS NULL OR concat_ws(\u0027 \u0027, id::text, dataset, season::text, source_key, row_hash, source_url, release_tag, asset_name, import_run_id::text, payload::text) ILIKE \u0027%\u0027 || ${search:sqlstring} || \u0027%\u0027);",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Last Seen",
+                       "type":  "stat"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "custom":  {
+                                                                           "align":  "left",
+                                                                           "cellOptions":  {
+                                                                                               "type":  "auto"
+                                                                                           },
+                                                                           "inspect":  false
+                                                                       },
+                                                            "links":  [
+
+                                                                      ],
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           }
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  12,
+                                       "w":  24,
+                                       "x":  0,
+                                       "y":  4
+                                   },
+                       "id":  10,
+                       "options":  {
+                                       "cellHeight":  "sm",
+                                       "footer":  {
+                                                      "countRows":  false,
+                                                      "fields":  "",
+                                                      "reducer":  [
+                                                                      "sum"
+                                                                  ],
+                                                      "show":  false
+                                                  },
+                                       "showHeader":  true
+                                   },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "editorMode":  "code",
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT id, dataset, season, source_key, row_hash, release_tag, asset_name, source_url, import_run_id, first_seen_at, last_seen_at, payload\nFROM nflverse_records\nWHERE (${dataset:sqlstring} = \u0027All\u0027 OR dataset = ${dataset:sqlstring})\n  AND (${season:sqlstring} = \u0027All\u0027 OR season::text = ${season:sqlstring})\n  AND (NULLIF(${search:sqlstring}, \u0027\u0027) IS NULL OR concat_ws(\u0027 \u0027, id::text, dataset, season::text, source_key, row_hash, source_url, release_tag, asset_name, import_run_id::text, payload::text) ILIKE \u0027%\u0027 || ${search:sqlstring} || \u0027%\u0027)\nORDER BY last_seen_at DESC, id DESC\nLIMIT ${limit:raw};",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Record Search Results",
+                       "type":  "table"
+                   },
+                   {
+                       "datasource":  {
+                                          "type":  "grafana-postgresql-datasource",
+                                          "uid":  "openfdb-postgres"
+                                      },
+                       "fieldConfig":  {
+                                           "defaults":  {
+                                                            "custom":  {
+                                                                           "align":  "left",
+                                                                           "cellOptions":  {
+                                                                                               "type":  "auto"
+                                                                                           },
+                                                                           "inspect":  false
+                                                                       },
+                                                            "links":  [
+
+                                                                      ],
+                                                            "mappings":  [
+
+                                                                         ],
+                                                            "thresholds":  {
+                                                                               "mode":  "absolute",
+                                                                               "steps":  [
+                                                                                             {
+                                                                                                 "color":  "green",
+                                                                                                 "value":  null
+                                                                                             }
+                                                                                         ]
+                                                                           }
+                                                        },
+                                           "overrides":  [
+
+                                                         ]
+                                       },
+                       "gridPos":  {
+                                       "h":  8,
+                                       "w":  24,
+                                       "x":  0,
+                                       "y":  16
+                                   },
+                       "id":  11,
+                       "options":  {
+                                       "cellHeight":  "sm",
+                                       "footer":  {
+                                                      "countRows":  false,
+                                                      "fields":  "",
+                                                      "reducer":  [
+                                                                      "sum"
+                                                                  ],
+                                                      "show":  false
+                                                  },
+                                       "showHeader":  true
+                                   },
+                       "targets":  [
+                                       {
+                                           "datasource":  {
+                                                              "type":  "grafana-postgresql-datasource",
+                                                              "uid":  "openfdb-postgres"
+                                                          },
+                                           "editorMode":  "code",
+                                           "format":  "table",
+                                           "rawQuery":  true,
+                                           "rawSql":  "SELECT dataset, season, count(*) AS rows, min(first_seen_at) AS first_seen_at, max(last_seen_at) AS last_seen_at\nFROM nflverse_records\nWHERE (${dataset:sqlstring} = \u0027All\u0027 OR dataset = ${dataset:sqlstring})\n  AND (${season:sqlstring} = \u0027All\u0027 OR season::text = ${season:sqlstring})\n  AND (NULLIF(${search:sqlstring}, \u0027\u0027) IS NULL OR concat_ws(\u0027 \u0027, id::text, dataset, season::text, source_key, row_hash, source_url, release_tag, asset_name, import_run_id::text, payload::text) ILIKE \u0027%\u0027 || ${search:sqlstring} || \u0027%\u0027)\nGROUP BY dataset, season\nORDER BY dataset, season DESC;",
+                                           "refId":  "A"
+                                       }
+                                   ],
+                       "title":  "Rows By Dataset And Season",
+                       "type":  "table"
+                   }
+               ],
+    "schemaVersion":  39,
+    "tags":  [
+                 "openfdb",
+                 "tables"
+             ],
+    "templating":  {
+                       "list":  [
+                                    {
+                                        "current":  {
+                                                        "selected":  true,
+                                                        "text":  "All",
+                                                        "value":  "All"
+                                                    },
+                                        "datasource":  {
+                                                           "type":  "grafana-postgresql-datasource",
+                                                           "uid":  "openfdb-postgres"
+                                                       },
+                                        "definition":  "SELECT \u0027All\u0027 AS __text, \u0027All\u0027 AS __value UNION SELECT DISTINCT dataset AS __text, dataset AS __value FROM nflverse_records ORDER BY 1;",
+                                        "hide":  0,
+                                        "includeAll":  false,
+                                        "label":  "Dataset",
+                                        "multi":  false,
+                                        "name":  "dataset",
+                                        "options":  [
+
+                                                    ],
+                                        "query":  "SELECT \u0027All\u0027 AS __text, \u0027All\u0027 AS __value UNION SELECT DISTINCT dataset AS __text, dataset AS __value FROM nflverse_records ORDER BY 1;",
+                                        "refresh":  1,
+                                        "regex":  "",
+                                        "skipUrlSync":  false,
+                                        "sort":  0,
+                                        "type":  "query"
+                                    },
+                                    {
+                                        "current":  {
+                                                        "selected":  true,
+                                                        "text":  "All",
+                                                        "value":  "All"
+                                                    },
+                                        "datasource":  {
+                                                           "type":  "grafana-postgresql-datasource",
+                                                           "uid":  "openfdb-postgres"
+                                                       },
+                                        "definition":  "SELECT \u0027All\u0027 AS __text, \u0027All\u0027 AS __value UNION SELECT DISTINCT season::text AS __text, season::text AS __value FROM nflverse_records ORDER BY 1 DESC;",
+                                        "hide":  0,
+                                        "includeAll":  false,
+                                        "label":  "Season",
+                                        "multi":  false,
+                                        "name":  "season",
+                                        "options":  [
+
+                                                    ],
+                                        "query":  "SELECT \u0027All\u0027 AS __text, \u0027All\u0027 AS __value UNION SELECT DISTINCT season::text AS __text, season::text AS __value FROM nflverse_records ORDER BY 1 DESC;",
+                                        "refresh":  1,
+                                        "regex":  "",
+                                        "skipUrlSync":  false,
+                                        "sort":  0,
+                                        "type":  "query"
+                                    },
+                                    {
+                                        "current":  {
+                                                        "selected":  true,
+                                                        "text":  "",
+                                                        "value":  ""
+                                                    },
+                                        "hide":  0,
+                                        "label":  "Search",
+                                        "name":  "search",
+                                        "options":  [
+                                                        {
+                                                            "selected":  true,
+                                                            "text":  "",
+                                                            "value":  ""
+                                                        }
+                                                    ],
+                                        "query":  "",
+                                        "skipUrlSync":  false,
+                                        "type":  "textbox"
+                                    },
+                                    {
+                                        "current":  {
+                                                        "selected":  true,
+                                                        "text":  "100",
+                                                        "value":  "100"
+                                                    },
+                                        "hide":  0,
+                                        "includeAll":  false,
+                                        "label":  "Limit",
+                                        "multi":  false,
+                                        "name":  "limit",
+                                        "options":  [
+                                                        {
+                                                            "selected":  true,
+                                                            "text":  "100",
+                                                            "value":  "100"
+                                                        },
+                                                        {
+                                                            "selected":  false,
+                                                            "text":  "250",
+                                                            "value":  "250"
+                                                        },
+                                                        {
+                                                            "selected":  false,
+                                                            "text":  "500",
+                                                            "value":  "500"
+                                                        },
+                                                        {
+                                                            "selected":  false,
+                                                            "text":  "1000",
+                                                            "value":  "1000"
+                                                        }
+                                                    ],
+                                        "query":  "100,250,500,1000",
+                                        "skipUrlSync":  false,
+                                        "type":  "custom"
+                                    }
+                                ]
+                   },
+    "time":  {
+                 "from":  "now-5y",
+                 "to":  "now"
+             },
+    "timepicker":  {
+
+                   },
+    "timezone":  "browser",
+    "title":  "OpenFDB Table Search - nflverse Records",
+    "uid":  "openfdb-table-nflverse-records",
+    "version":  1,
+    "weekStart":  ""
+}
